@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberForum // Timeline</title>
+  <link rel="stylesheet" href="/static/styles/main.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>CyberForum Timeline</h1>
+    
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <div class="action-buttons">
+        <a href="/profile" class="btn">
+          👤 Profile
+        </a>
+        <a href="/post" class="btn">
+          ➕ New Post
+        </a>
+        <a href="/myposts" class="btn btn-secondary">
+          📝 My Posts
+        </a>
+      </div>
+    </div>
+
+    <!-- Posts Loop -->
+    {{range .}}
+    <article class="post-card">
+      <header class="post-header">
+        <div class="post-meta">
+          <a href="#" class="username">{{.Username}}</a>
+          <span class="timestamp">Just now</span>
+        </div>
+      </header>
+
+      <div class="post-content">
+        {{.PostText}}
+      </div>
+
+      <!-- Actions -->
+      <div class="post-actions">
+        <form method="POST" action="/like">
+          <input type="hidden" name="post_id" value="{{.PostID}}">
+          <button type="submit" class="like-btn">👍 Like</button>
+        </form>
+        <form method="POST" action="/dislike">
+          <input type="hidden" name="post_id" value="{{.PostID}}">
+          <button type="submit" class="like-btn">👎 Dislike</button>
+        </form>
+      </div>
+
+      <!-- Comment Section -->
+      <div class="comment-section">
+        <form method="POST" action="/comment" class="comment-form">
+          <input type="hidden" name="post_id" value="{{.PostID}}">
+          <div class="form-group">
+            <textarea name="comment_text" placeholder="Write a comment..." required></textarea>
+          </div>
+          <button type="submit" class="comment-btn">Reply</button>
+        </form>
+
+        <!-- Display existing comments -->
+        <div class="comment-list">
+          {{if .Comments}}
+            {{range .Comments}}
+              <div class="comment-item">
+                <div class="comment-author">{{.Username}}</div>
+                <div class="comment-text">{{.Text}}</div>
+              </div>
+            {{end}}
+          {{else}}
+            <p class="text-muted">No comments yet. Be the first to comment!</p>
+          {{end}}
+        </div>
+      </div>
+    </article>
+    {{end}}
+
+    <!-- Empty feed state -->
+    {{if not .}}
+    <div class="empty-state">
+      <p>No posts yet. Be the first to share something!</p>
+    </div>
+    {{end}}
+
+    <footer class="footer-text">
+      <p>CyberForum - Secure communication platform</p>
+    </footer>
+  </div>
+</body>
+</html>

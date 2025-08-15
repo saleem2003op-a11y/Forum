@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create New Post // CyberForum</title>
+  <link rel="stylesheet" href="/static/styles/main.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Create New Post</h1>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <div class="action-buttons">
+        <a href="/home" class="btn btn-secondary">← Back to Timeline</a>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h2>Share Your Thoughts</h2>
+
+      <form method="POST" action="/post">
+        <div class="form-group">
+          <label for="content">Post Content</label>
+          <textarea id="content" name="content" placeholder="What's on your mind?" required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="categories">Categories (optional)</label>
+          <input type="text" id="categories" name="categories" placeholder="e.g., tech, news, discussion">
+        </div>
+
+        <button type="submit" class="submit-btn">Publish Post</button>
+      </form>
+    </div>
+
+    <footer class="footer-text">
+      <p>Your post will be visible to all forum members.</p>
+    </footer>
+  </div>
+</body>
+</html>

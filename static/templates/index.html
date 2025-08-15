@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Register // Create Access</title>
+  <link rel="stylesheet" href="/static/styles/main.css" />
+</head>
+<body>
+  <div class="container">
+    <div class="register-card">
+      <h2>Create Your Account</h2>  
+
+      {{if .Error}}
+        <div class="error-message">
+          {{.Error}}
+        </div>
+      {{end}}
+
+      <form method="POST" action="/register">
+        <div class="form-group">
+          <label for="firstname">First Name</label>
+          <input type="text" id="firstname" name="firstname" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="lastname">Last Name</label>
+          <input type="text" id="lastname" name="lastname" required />
+        </div>    
+        
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input type="text" id="username" name="username" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" required />
+        </div>
+        
+        <div class="form-group">
+          <label for="confirm">Confirm Password</label>
+          <input type="password" id="confirm" name="confirm" required />
+        </div>
+        
+        <button type="submit" class="submit-btn">Initialize Account</button>
+      </form>
+      
+      <div class="footer-text">
+        Already have an account? <a href="/login">Login</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

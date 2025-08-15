@@ -1,0 +1,84 @@
+package db
+
+import (
+	"errors"
+	"fmt"
+	"log"
+)
+
+func AddLike(userID, postID int) error {
+	var like bool
+	var likeID int
+	err := DB.QueryRow("SELECT Post_Like, Post_Like_ID FROM post_likes WHERE User_ID = ? AND Post_ID = ?",
+		userID, postID).Scan(&like, &likeID)
+
+	if likeID == 0 {
+		_, err := DB.Exec("INSERT INTO post_likes (Post_Like, User_ID, Post_ID) VALUES (?, ?, ?)",
+			1, userID, postID)
+		if err != nil {
+			log.Println("INSERT ERROR:", err)
+			return errors.New("database insert error")
+		}
+	} else if like == false {
+		err := DB.QueryRow("SELECT Post_Like_ID FROM post_likes WHERE User_ID = ? AND Post_ID = ?",
+			userID, postID).Scan(&likeID)
+
+		_, err = DB.Exec("UPDATE post_likes SET Post_Like = 1 WHERE Post_Like_ID = ?",
+			likeID)
+		if err != nil {
+			log.Println("INSERT ERROR:", err)
+			return errors.New("database insert error")
+		}
+	} else if like == true {
+		err := DB.QueryRow("SELECT Post_Like_ID FROM post_likes WHERE User_ID = ? AND Post_ID = ?",
+			userID, postID).Scan(&likeID)
+
+		_, err = DB.Exec("DELETE FROM post_likes WHERE Post_Like_ID = ?",
+			likeID)
+		if err != nil {
+			log.Println("DELETE ERROR:", err)
+			return errors.New("database delete error")
+		}
+	}
+
+	return err
+}
+
+func AddDisLike(userID, postID int) error {
+	var like bool
+	var likeID int
+	err := DB.QueryRow("SELECT Post_Like, Post_Like_ID FROM post_likes WHERE User_ID = ? AND Post_ID = ?",
+		userID, postID).Scan(&like, &likeID)
+
+	if likeID == 0 {
+		_, err := DB.Exec("INSERT INTO post_likes (Post_Like, User_ID, Post_ID) VALUES (?, ?, ?)",
+			0, userID, postID)
+		if err != nil {
+			log.Println("INSERT ERROR:", err)
+			return errors.New("database insert error")
+		}
+	} else if like == true {
+		err := DB.QueryRow("SELECT Post_Like_ID FROM post_likes WHERE User_ID = ? AND Post_ID = ?",
+			userID, postID).Scan(&likeID)
+		fmt.Println(likeID)
+
+		_, err = DB.Exec("UPDATE post_likes SET Post_Like = 0 WHERE Post_Like_ID = ?",
+			likeID)
+		if err != nil {
+			log.Println("INSERT ERROR:", err)
+			return errors.New("database insert error")
+		}
+	} else if like == false {
+		err := DB.QueryRow("SELECT Post_Like_ID FROM post_likes WHERE User_ID = ? AND Post_ID = ?",
+			userID, postID).Scan(&likeID)
+
+		_, err = DB.Exec("DELETE FROM post_likes WHERE Post_Like_ID = ?",
+			likeID)
+		if err != nil {
+			log.Println("DELETE ERROR:", err)
+			return errors.New("database delete error")
+		}
+	}
+
+	return err
+}

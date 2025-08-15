@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CyberForum // Profile</title>
+  <link rel="stylesheet" href="/static/styles/main.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>User Profile</h1>
+
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <div class="action-buttons">
+        <a href="/home" class="btn">← Back to Home</a>
+        <a href="/myposts" class="btn btn-secondary">📝 My Posts</a>
+      </div>
+    </div>
+
+    <div class="post-card">
+      <div class="profile-info">
+        <img src="/static/avatar/hacker.avif" alt="User Avatar" class="profile-avatar" />
+        <h2 class="profile-username">{{.Username}}</h2>
+      </div>
+
+      <!-- Profile Details -->
+      <div class="profile-details">
+        <div class="detail-item">
+          <h4>Email Address</h4>
+          <p>{{.Email}}</p>
+        </div>
+        
+        <div class="detail-item">
+          <h4>Full Name</h4>
+          <p>{{.FirstName}} {{.LastName}}</p>
+        </div>
+        
+        <div class="detail-item">
+          <h4>Account Status</h4>
+          <p class="text-accent">Active</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="footer-text">
+      <p>Profile data encrypted and secure.</p>
+    </footer>
+  </div>
+</body>
+</html>

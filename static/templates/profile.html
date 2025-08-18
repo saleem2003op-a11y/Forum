@@ -15,9 +15,11 @@
       <div class="action-buttons">
         <a href="/home" class="btn">← Back to Home</a>
         <a href="/myposts" class="btn btn-secondary">📝 My Posts</a>
+        <a href="/logout" class="btn btn-logout logout-btn">⎋ Logout</a>
       </div>
     </div>
 
+    <!-- Profile Card -->
     <div class="post-card">
       <div class="profile-info">
         <img src="/static/avatar/hacker.avif" alt="User Avatar" class="profile-avatar" />
@@ -30,12 +32,12 @@
           <h4>Email Address</h4>
           <p>{{.Email}}</p>
         </div>
-        
+
         <div class="detail-item">
           <h4>Full Name</h4>
           <p>{{.FirstName}} {{.LastName}}</p>
         </div>
-        
+
         <div class="detail-item">
           <h4>Account Status</h4>
           <p class="text-accent">Active</p>

@@ -254,10 +254,31 @@ h4::before {
 }
 
 .action-buttons {
+  width: 100%;
   display: flex;
   gap: 0.75rem;
   flex-wrap: wrap;
 }
+
+.action-buttons .logout-btn {
+  margin-left: auto;         
+  order: 99;                 
+}
+
+
+.btn-logout {
+  background: linear-gradient(135deg, var(--neon-pink), var(--neon-purple));
+  color: var(--bg-primary);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 0 25px rgba(255, 0, 128, 0.35);
+}
+.btn-logout:hover {
+  background: linear-gradient(135deg, var(--neon-pink-light), var(--neon-purple-light));
+  box-shadow: var(--shadow-pink);
+  transform: translateY(-2px) scale(1.02);
+}
+.btn-logout:active { transform: translateY(0) scale(1); }
+
 
 /* Card Components */
 .post-card,
@@ -541,7 +562,7 @@ button:hover {
   box-shadow: 0 5px 50px rgba(0, 255, 255, 0.7);
   background: linear-gradient(135deg, var(--neon-cyan-light), var(--neon-cyan));
 }
-}
+
 
 .btn:hover::before,
 .submit-btn:hover::before,

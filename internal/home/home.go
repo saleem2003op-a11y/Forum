@@ -8,18 +8,23 @@ import (
 	"net/http"
 )
 
-func MainPage(w http.ResponseWriter, r *http.Request) {
-	
-	const sql = 
-	`SELECT p.Post_ID, u.User_Name, p.Post_Text,
-     COALESCE(SUM(CASE WHEN pl.Post_Like = 1 THEN 1 ELSE 0 END), 0)  AS like_count,
-     COALESCE(SUM(CASE WHEN pl.Post_Like = 0 THEN 1 ELSE 0 END), 0)  AS dislike_count
-     FROM posts p
-     JOIN users u ON u.User_ID = p.User_ID
-     LEFT JOIN post_likes pl ON pl.Post_ID = p.Post_ID
-     GROUP BY p.Post_ID
-     ORDER BY p.Post_ID DESC;`
 
+
+
+func MainPage(w http.ResponseWriter, r *http.Request) {
+
+	userID, _ := db.GetUserID(r)
+	isGuest := (userID == -1)
+
+	const sql = `
+		SELECT p.Post_ID, u.User_Name, p.Post_Text,
+		COALESCE(SUM(CASE WHEN pl.Post_Like = 1 THEN 1 ELSE 0 END), 0)  AS like_count,
+		COALESCE(SUM(CASE WHEN pl.Post_Like = 0 THEN 1 ELSE 0 END), 0)  AS dislike_count
+		FROM posts p
+		JOIN users u ON u.User_ID = p.User_ID
+		LEFT JOIN post_likes pl ON pl.Post_ID = p.Post_ID
+		GROUP BY p.Post_ID
+		ORDER BY p.Post_ID DESC;`
 
 	rows, err := db.DB.Query(sql)
 	if err != nil {
@@ -39,11 +44,11 @@ func MainPage(w http.ResponseWriter, r *http.Request) {
 
 		
 		commentRows, cerr := db.DB.Query(`
-            SELECT u.User_Name, c.Comment_Text
-            FROM comments c
-            JOIN users u ON c.User_ID = u.User_ID
-            WHERE c.Post_ID = ?
-            ORDER BY c.Comment_ID ASC`, p.PostID)
+			SELECT u.User_Name, c.Comment_Text
+			FROM comments c
+			JOIN users u ON c.User_ID = u.User_ID
+			WHERE c.Post_ID = ?
+			ORDER BY c.Comment_ID ASC`, p.PostID)
 		if cerr != nil {
 			log.Println("Error fetching comments:", cerr)
 			posts = append(posts, p)
@@ -64,10 +69,18 @@ func MainPage(w http.ResponseWriter, r *http.Request) {
 		p.Comments = comments
 		posts = append(posts, p)
 	}
+
 	if err := rows.Err(); err != nil {
 		log.Println("Row iteration error:", err)
 	}
 
+	
+	data := models.HomePageData{
+		Posts:   posts,
+		IsGuest: isGuest,
+	}
+
+	
 	tmpl, err := template.ParseFiles("static/templates/home.html")
 	if err != nil {
 		log.Println("Template parse error:", err)
@@ -75,7 +88,7 @@ func MainPage(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	if err := tmpl.Execute(w, posts); err != nil {
+	if err := tmpl.Execute(w, data); err != nil {
 		log.Println("Template execute error:", err)
 	}
 }

@@ -19,3 +19,8 @@ type ProfileData struct {
 	FirstName string
 	LastName  string
 }
+
+type HomePageData struct {
+	Posts   []Post
+	IsGuest bool
+}

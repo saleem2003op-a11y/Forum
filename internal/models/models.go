@@ -6,10 +6,12 @@ type Comment struct {
 }
 
 type Post struct {
-	PostID   int
-	Username string
-	PostText string
-	Comments []Comment
+	PostID       int
+	Username     string
+	PostText     string
+	Comments     []Comment
+	LikeCount    int
+	DislikeCount int
 }
 type ProfileData struct {
 	Username  string

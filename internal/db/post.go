@@ -82,3 +82,16 @@ func AddDisLike(userID, postID int) error {
 
 	return err
 }
+
+func CountLikes(postID int) (int, error) {
+    var count int
+    err := DB.QueryRow("SELECT COUNT(*) FROM post_likes WHERE Post_ID = ? AND Post_Like = 1", postID).Scan(&count)
+    return count, err
+}
+
+func CountDislikes(postID int) (int, error) {
+    var count int
+    err := DB.QueryRow("SELECT COUNT(*) FROM post_likes WHERE Post_ID = ? AND Post_Like = 0", postID).Scan(&count)
+    return count, err
+}
+

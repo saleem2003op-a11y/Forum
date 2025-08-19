@@ -43,11 +43,11 @@
       <div class="post-actions">
         <form method="POST" action="/like">
           <input type="hidden" name="post_id" value="{{.PostID}}">
-          <button type="submit" class="like-btn">👍 Like</button>
+          <button type="submit" class="like-btn">👍 {{.LikeCount}}</button>
         </form>
         <form method="POST" action="/dislike">
           <input type="hidden" name="post_id" value="{{.PostID}}">
-          <button type="submit" class="like-btn">👎 Dislike</button>
+          <button type="submit" class="like-btn">👎 {{.DislikeCount}}</button>
         </form>
       </div>
 

@@ -2,21 +2,26 @@ package home
 
 import (
 	"forum/internal/db"
-	"forum/internal/models" // ⬅️ Import the shared models
+	"forum/internal/models"
 	"html/template"
 	"log"
 	"net/http"
 )
 
 func MainPage(w http.ResponseWriter, r *http.Request) {
+	
+	const sql = 
+	`SELECT p.Post_ID, u.User_Name, p.Post_Text,
+     COALESCE(SUM(CASE WHEN pl.Post_Like = 1 THEN 1 ELSE 0 END), 0)  AS like_count,
+     COALESCE(SUM(CASE WHEN pl.Post_Like = 0 THEN 1 ELSE 0 END), 0)  AS dislike_count
+     FROM posts p
+     JOIN users u ON u.User_ID = p.User_ID
+     LEFT JOIN post_likes pl ON pl.Post_ID = p.Post_ID
+     GROUP BY p.Post_ID
+     ORDER BY p.Post_ID DESC;`
 
-	// guest mode chck goes here
 
-	rows, err := db.DB.Query(`
-        SELECT posts.Post_ID, users.User_Name, posts.Post_Text
-        FROM posts
-        JOIN users ON posts.User_ID = users.User_ID
-        ORDER BY posts.Post_ID DESC`)
+	rows, err := db.DB.Query(sql)
 	if err != nil {
 		log.Println("Error fetching posts:", err)
 		http.Error(w, "Failed to load posts", http.StatusInternalServerError)
@@ -27,28 +32,40 @@ func MainPage(w http.ResponseWriter, r *http.Request) {
 	var posts []models.Post
 	for rows.Next() {
 		var p models.Post
-		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText); err != nil {
+		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.LikeCount, &p.DislikeCount); err != nil {
 			log.Println("Error scanning post:", err)
 			continue
 		}
 
-		commentRows, _ := db.DB.Query(`
-            SELECT users.User_Name, comments.Comment_Text
-            FROM comments
-            JOIN users ON comments.User_ID = users.User_ID
-            WHERE comments.Post_ID = ?
-            ORDER BY comments.Comment_ID ASC`, p.PostID)
+		
+		commentRows, cerr := db.DB.Query(`
+            SELECT u.User_Name, c.Comment_Text
+            FROM comments c
+            JOIN users u ON c.User_ID = u.User_ID
+            WHERE c.Post_ID = ?
+            ORDER BY c.Comment_ID ASC`, p.PostID)
+		if cerr != nil {
+			log.Println("Error fetching comments:", cerr)
+			posts = append(posts, p)
+			continue
+		}
 
 		var comments []models.Comment
 		for commentRows.Next() {
 			var c models.Comment
-			commentRows.Scan(&c.Username, &c.Text)
+			if err := commentRows.Scan(&c.Username, &c.Text); err != nil {
+				log.Println("Error scanning comment:", err)
+				continue
+			}
 			comments = append(comments, c)
 		}
 		commentRows.Close()
 
 		p.Comments = comments
 		posts = append(posts, p)
+	}
+	if err := rows.Err(); err != nil {
+		log.Println("Row iteration error:", err)
 	}
 
 	tmpl, err := template.ParseFiles("static/templates/home.html")

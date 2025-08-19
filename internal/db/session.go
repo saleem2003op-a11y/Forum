@@ -18,6 +18,8 @@ func AddSession(email string) (http.Cookie, error) {
 		return http.Cookie{}, err
 	}
 
+	DeletePastSessions(email)
+
 	token := auth.GenerateToken()
 	created := time.Now()
 	expires := time.Now().Add(24 * time.Hour)

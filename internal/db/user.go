@@ -10,42 +10,47 @@ import (
 
 func AddUser(username, email, password, firstName, lastName string) error {
 
-	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
-	if err != nil {
-		return err
+	if username == "" || email == "" || password == "" {
+		return errors.New("username, email, and password are required")
 	}
 
-	// Check if email already exists
+	
+	var usernameExists int
+	err := DB.QueryRow("SELECT COUNT(*) FROM users WHERE User_Name = ?", username).Scan(&usernameExists)
+	if err != nil {
+		log.Println("username check error:", err)
+		return errors.New("database error")
+	}
+	if usernameExists > 0 {
+		return errors.New("username is already taken")
+	}
+
 	var emailExists int
 	err = DB.QueryRow("SELECT COUNT(*) FROM users WHERE Email = ?", email).Scan(&emailExists)
 	if err != nil {
+		log.Println("email check error:", err)
 		return errors.New("database error")
 	}
 	if emailExists > 0 {
 		return errors.New("email is already registered")
 	}
 
-	// check if user already exists
-	var exists int
-	err = DB.QueryRow("SELECT COUNT(*) FROM users WHERE Email = ?", email).Scan(&exists)
+	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 	if err != nil {
-		return errors.New("database error")
-	}
-	if exists > 0 {
-		return errors.New("email is already registed")
+		log.Println("password hash error:", err)
+		return errors.New("failed to secure password")
 	}
 
-	// Insert uniqure user into databse
-	_, err = DB.Exec("INSERT INTO users (User_Name, Password, Email, First_Name, Last_Name) VALUES (?, ?, ?, ?, ?)", username, hashedPassword, email, firstName, lastName)
+	_, err = DB.Exec(`
+		INSERT INTO users (User_Name, Password, Email, First_Name, Last_Name)
+		VALUES (?, ?, ?, ?, ?)
+	`, username, hashedPassword, email, firstName, lastName)
 	if err != nil {
-		log.Println("INSERT ERROR:", err)
-		return errors.New("database insert error")
+		log.Println("insert user error:", err)
+		return errors.New("failed to create user")
 	}
-
-	log.Println("User registered:", username)
 
 	return nil
-
 }
 
 func CheckUser(email, password string) error {
@@ -53,7 +58,6 @@ func CheckUser(email, password string) error {
 		return errors.New("email and passworda are required")
 	}
 
-	// Query user from database
 	var userID int
 	var hashedPassword []byte
 	var username string
@@ -64,7 +68,6 @@ func CheckUser(email, password string) error {
 		return errors.New("invalid email or password")
 	}
 
-	// Verify password
 	err = bcrypt.CompareHashAndPassword(hashedPassword, []byte(password))
 	if err != nil {
 		log.Println("Invalid password:", err)
@@ -92,7 +95,7 @@ func GetUserID(r *http.Request) (int, error) {
 	if ValidSession(cookie.Value) {
 		return userID, nil
 	} else {
-		return -1, errors.New("Invalid Session")
+		return -1, errors.New("invalid session")
 	}
 }
 

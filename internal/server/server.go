@@ -6,6 +6,7 @@ import (
 	"forum/internal/login"
 	"forum/internal/post"
 	"forum/internal/register"
+		"forum/internal/security"
 	"log"
 	"net/http"
 )
@@ -14,8 +15,8 @@ func Server() {
 	mux := http.NewServeMux()
 
 	// Routes
-	mux.HandleFunc("/", login.Welcome)    // Root redirects to login
-	mux.HandleFunc("/login", login.Login) // Handle login page and POST
+	mux.HandleFunc("/", login.Welcome)    
+	mux.Handle("/login", security.RateLimit(http.HandlerFunc(login.Login)))
 	mux.HandleFunc("/logout", login.Logout)
 	mux.HandleFunc("/register", register.Register) // Handle register page and POST
 	mux.HandleFunc("/home", home.MainPage)         // Home page

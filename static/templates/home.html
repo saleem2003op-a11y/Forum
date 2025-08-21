@@ -8,7 +8,7 @@
 </head>
 <body>
   <div class="container">
-    <h1>CyberForum Timeline</h1>
+    <h1>CyberForum </h1>
     
     <!-- Action Bar -->
     <div class="action-bar">
@@ -21,6 +21,7 @@
           <a href="/profile" class="btn">👤 Profile</a>
           <a href="/post" class="btn">➕ New Post</a>
           <a href="/myposts" class="btn btn-secondary">📝 My Posts</a>
+           <a href="/logout" class="btn" >logout</a>
         {{end}}
       </div>
     </div>
@@ -39,22 +40,24 @@
         {{.PostText}}
       </div>
 
-      <!-- Actions -->
-      <div class="post-actions">
-        {{if $.IsGuest}}
-          <p class="text-muted">Login to like or dislike posts</p>
-        {{else}}
-          <form method="POST" action="/like">
-            <input type="hidden" name="post_id" value="{{.PostID}}">
-            <button type="submit" class="like-btn">👍 {{.LikeCount}}</button>
-          </form>
-          <form method="POST" action="/dislike">
-            <input type="hidden" name="post_id" value="{{.PostID}}">
-            <button type="submit" class="like-btn">👎 {{.DislikeCount}}</button>
-          </form>
-        {{end}}
-      </div>
-
+     <div class="post-actions">
+  {{if $.IsGuest}}
+    <!-- Guest can see counts, but not interact -->
+    <span class="like-count">👍 {{.LikeCount}}</span>
+    <span class="dislike-count">👎 {{.DislikeCount}}</span>
+    <p class="text-muted">Login to like or dislike posts</p>
+  {{else}}
+    <!-- Logged in can interact -->
+    <form method="POST" action="/like">
+      <input type="hidden" name="post_id" value="{{.PostID}}">
+      <button type="submit" class="like-btn">👍 {{.LikeCount}}</button>
+    </form>
+    <form method="POST" action="/dislike">
+      <input type="hidden" name="post_id" value="{{.PostID}}">
+      <button type="submit" class="like-btn">👎 {{.DislikeCount}}</button>
+    </form>
+  {{end}}
+</div>
       <!-- Comment Section -->
       <div class="comment-section">
         {{if $.IsGuest}}
@@ -97,5 +100,6 @@
       <p>CyberForum - Secure communication platform</p>
     </footer>
   </div>
+ 
 </body>
 </html>

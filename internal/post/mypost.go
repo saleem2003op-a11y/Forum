@@ -3,9 +3,10 @@ package post
 import (
 	"forum/internal/db"
 	"forum/internal/models"
+	"forum/internal/utils"
+	"html/template"
 	"log"
 	"net/http"
-	"text/template"
 )
 
 func MyPost(w http.ResponseWriter, r *http.Request) {
@@ -17,7 +18,7 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	const sql = `SELECT p.Post_ID, u.User_Name, p.Post_Text,
+	const sql = `SELECT p.Post_ID, u.User_Name, p.Post_Text, p.Created_At,
 		 COALESCE(SUM(CASE WHEN pl.Post_Like = 1 THEN 1 ELSE 0 END), 0)  AS like_count,
 		 COALESCE(SUM(CASE WHEN pl.Post_Like = 0 THEN 1 ELSE 0 END), 0)  AS dislike_count
 		 FROM posts p
@@ -25,7 +26,7 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 		 LEFT JOIN post_likes pl ON pl.Post_ID = p.Post_ID
 		 WHERE p.User_ID = ?
 		 GROUP BY p.Post_ID
-		 ORDER BY p.Post_ID DESC`
+		 ORDER BY p.Created_At DESC`
 
 	rows, err := db.DB.Query(sql, userID)
 	if err != nil {
@@ -38,14 +39,14 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 	var myposts []models.Post
 	for rows.Next() {
 		var p models.Post
-		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.LikeCount, &p.DislikeCount); err != nil {
+		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.CreatedAt, &p.LikeCount, &p.DislikeCount); err != nil {
 			log.Println("Error scanning user post:", err)
 			continue
 		}
 
 		
 		commentRows, cerr := db.DB.Query(`
-			SELECT u.User_Name, c.Comment_Text
+			SELECT u.User_Name, c.Comment_Text, c.Created_At
 			FROM comments c
 			JOIN users u ON c.User_ID = u.User_ID
 			WHERE c.Post_ID = ?
@@ -59,7 +60,7 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 		var comments []models.Comment
 		for commentRows.Next() {
 			var c models.Comment
-			if err := commentRows.Scan(&c.Username, &c.Text); err != nil {
+			if err := commentRows.Scan(&c.Username, &c.Text, &c.CreatedAt); err != nil {
 				log.Println("Error scanning comment:", err)
 				continue
 			}
@@ -75,7 +76,7 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 	}
 
 	
-	tmpl, err := template.ParseFiles("static/templates/myposts.html")
+	tmpl, err := template.New("myposts.html").Funcs(utils.TemplateFuncs).ParseFiles("static/templates/myposts.html")
 	if err != nil {
 		log.Println("Template parse error:", err)
 		http.Error(w, "Template error", http.StatusInternalServerError)

@@ -4,6 +4,7 @@ import (
 	"forum/internal/db"
 	"log"
 	"net/http"
+	"time"
 )
 
 // CreatePost handles both GET (show form) and POST (publish post)
@@ -29,7 +30,8 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		_, err = db.DB.Exec(`INSERT INTO posts (Post_Text, User_ID) VALUES (?, ?)`, content, userID)
+		CreatedAt := time.Now()
+		_, err = db.DB.Exec(`INSERT INTO posts (Post_Text, User_ID, Created_AT) VALUES (?, ?, ?)`, content, userID, CreatedAt)
 		if err != nil {
 			log.Println("Error inserting post:", err)
 			http.Error(w, "Failed to create post", http.StatusInternalServerError)

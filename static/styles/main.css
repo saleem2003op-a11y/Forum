@@ -716,6 +716,13 @@ button:active {
   font-size: 0.9rem;
 }
 
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+
 .comment-text {
   color: var(--text-secondary);
   margin-top: 0.25rem;

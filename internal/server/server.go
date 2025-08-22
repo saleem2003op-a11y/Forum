@@ -6,7 +6,8 @@ import (
 	"forum/internal/login"
 	"forum/internal/post"
 	"forum/internal/register"
-		"forum/internal/security"
+	"forum/internal/security"
+	_ "forum/internal/utils"
 	"log"
 	"net/http"
 )

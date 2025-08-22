@@ -31,7 +31,7 @@
       <header class="post-header">
         <div class="post-meta">
           <a href="#" class="username">{{.Username}}</a>
-          <span class="timestamp">Just now</span>
+          <span class="timestamp">{{formatTime .CreatedAt}}</span>
         </div>
       </header>
 
@@ -76,7 +76,10 @@
           {{if .Comments}}
             {{range .Comments}}
               <div class="comment-item">
-                <div class="comment-author">{{.Username}}</div>
+                <div class="comment-header">
+                  <div class="comment-author">{{.Username}}</div>
+                  <span class="comment-timestamp">{{formatTime .CreatedAt}}</span>
+                </div>
                 <div class="comment-text">{{.Text}}</div>
               </div>
             {{end}}

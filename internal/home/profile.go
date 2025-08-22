@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	
 )
 
 func Profile(w http.ResponseWriter, r *http.Request) {
@@ -32,6 +33,10 @@ func Profile(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Server error", http.StatusInternalServerError)
 		return
 	}
-	tmpl.Execute(w, profile)
-
+	err = tmpl.Execute(w, profile)
+	if err != nil {
+		log.Println("Template execution error:", err)
+		http.Error(w, "Server error", http.StatusInternalServerError)
+		return
+	}
 }

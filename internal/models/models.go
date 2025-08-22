@@ -1,14 +1,18 @@
 package models
 
+import "time"
+
 type Comment struct {
-	Username string
-	Text     string
+	Username  string
+	Text      string
+	CreatedAt time.Time
 }
 
 type Post struct {
 	PostID       int
 	Username     string
 	PostText     string
+	CreatedAt    time.Time
 	Comments     []Comment
 	LikeCount    int
 	DislikeCount int

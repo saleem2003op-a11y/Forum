@@ -3,6 +3,7 @@ package server
 import (
 	"forum/internal/comment"
 	"forum/internal/home"
+	"forum/internal/landing"
 	"forum/internal/login"
 	"forum/internal/post"
 	"forum/internal/register"
@@ -16,12 +17,14 @@ func Server() {
 	mux := http.NewServeMux()
 
 	// Routes
-	mux.HandleFunc("/", login.Welcome)    
+	mux.HandleFunc("/", landing.Landing)
+
 	mux.Handle("/login", security.RateLimit(http.HandlerFunc(login.Login)))
 	mux.HandleFunc("/logout", login.Logout)
-	mux.HandleFunc("/register", register.Register) // Handle register page and POST
-	mux.HandleFunc("/home", home.MainPage)         // Home page
-	mux.HandleFunc("/post", post.CreatePost)       // New post page
+
+	mux.HandleFunc("/register", register.Register)
+	mux.HandleFunc("/home", home.MainPage)
+	mux.HandleFunc("/post", post.CreatePost)
 	mux.HandleFunc("/comment", comment.CreateComment)
 	mux.HandleFunc("/myposts", post.MyPost)
 	mux.HandleFunc("/like", post.Like)
@@ -32,8 +35,7 @@ func Server() {
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./static"))))
 
 	log.Println("Server running at http://localhost:8080")
-	err := http.ListenAndServe(":8080", mux)
-	if err != nil {
+	if err := http.ListenAndServe(":8080", mux); err != nil {
 		log.Fatal("Server failed:", err)
 	}
 }

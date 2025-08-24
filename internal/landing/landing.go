@@ -3,17 +3,28 @@ package landing
 import (
 	"forum/internal/db"
 	"html/template"
+	"log"
 	"net/http"
 )
 
 var tmpl = template.Must(template.ParseFiles("static/templates/landing.html"))
 
 func Landing(w http.ResponseWriter, r *http.Request) {
-	cookie, err := r.Cookie("Session_Token")
-	if err == nil && db.ValidSession(cookie.Value) {
+	// GET only
+	if r.Method != http.MethodGet {
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	// If already logged in, bounce to /home
+	if cookie, err := r.Cookie("Session_Token"); err == nil && db.ValidSession(cookie.Value) {
 		http.Redirect(w, r, "/home", http.StatusSeeOther)
 		return
 	}
 
-	tmpl.Execute(w, nil)
+	// Render landing
+	if err := tmpl.Execute(w, nil); err != nil {
+		log.Println("landing template execute error:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+	}
 }

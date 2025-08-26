@@ -328,6 +328,26 @@ h4::before {
   align-items: center;
 }
 
+.category-tag {
+    display: inline-block;
+    background: linear-gradient(90deg, transparent, var(--cyber-green), transparent);
+    color: white;
+    padding: 6px 16px; /* Similar padding to buttons */
+    border-radius: 6px; /* Same rounded corners as buttons */
+    font-size: 0.9em;
+    font-weight: 500;
+    text-transform: capitalize;
+    border: none;
+    cursor: default; /* Not clickable like buttons */
+    text-decoration: none;
+    transition: background-color 0.2s ease; /* Smooth hover effect */
+}
+
+/* Optional: Add hover effect to match buttons */
+.category-tag:hover {
+    background-color: #3a7bc8; /* Slightly darker blue on hover */
+}
+
 .post-meta {
   display: flex;
   align-items: center;

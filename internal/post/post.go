@@ -29,9 +29,9 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 			http.Error(w, "Post content cannot be empty", http.StatusBadRequest)
 			return
 		}
-
+		category := r.FormValue("category")
 		CreatedAt := time.Now()
-		_, err = db.DB.Exec(`INSERT INTO posts (Post_Text, User_ID, Created_AT) VALUES (?, ?, ?)`, content, userID, CreatedAt)
+		_, err = db.DB.Exec(`INSERT INTO posts (Post_Text, Category, User_ID, Created_AT) VALUES (?, ?, ?, ?)`, content, category, userID, CreatedAt)
 		if err != nil {
 			log.Println("Error inserting post:", err)
 			http.Error(w, "Failed to create post", http.StatusInternalServerError)

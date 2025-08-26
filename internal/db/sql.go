@@ -65,6 +65,7 @@ CREATE TABLE IF NOT EXISTS posts (
 	Post_Text TEXT,
 	User_ID INTEGER,
 	Image_ID INTEGER,
+	Category TEXT,
 	Created_At DATETIME DEFAULT CURRENT_TIMESTAMP,
 	FOREIGN KEY (User_ID) REFERENCES users(User_ID),
 	FOREIGN KEY (Image_ID) REFERENCES images(Image_ID)
@@ -98,19 +99,6 @@ CREATE TABLE IF NOT EXISTS post_likes (
 	Post_ID INTEGER,
 	FOREIGN KEY (User_ID) REFERENCES users(User_ID),
 	FOREIGN KEY (Post_ID) REFERENCES posts(Post_ID)
-);
-
-CREATE TABLE IF NOT EXISTS categories (
-	Category_ID INTEGER PRIMARY KEY AUTOINCREMENT,
-	Category_Text TEXT
-);
-
-CREATE TABLE IF NOT EXISTS post_categories (
-	Post_Category_ID INTEGER PRIMARY KEY AUTOINCREMENT,
-	Post_ID INTEGER,
-	Category_ID INTEGER,
-	FOREIGN KEY (Post_ID) REFERENCES posts(Post_ID),
-	FOREIGN KEY (Category_ID) REFERENCES categories(Category_ID)
 );
 
 CREATE TABLE IF NOT EXISTS notification_types (

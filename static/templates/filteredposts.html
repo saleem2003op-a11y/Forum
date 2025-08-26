@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberForum // Timeline</title>
+    <link rel="stylesheet" href="/static/styles/main.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>CyberForum</h1>
+
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <div class="action-buttons">
+          {{if .IsGuest}}
+          <!-- Guest Mode -->
+          <a href="/home" class="btn">← Back to Home</a>
+          <a href="/login" class="btn">🔑 Login</a>
+          {{else}}
+          <!-- Logged-in Mode -->
+          <a href="/home" class="btn">← Back to Home</a>
+          <a href="/profile" class="btn">👤 Profile</a>
+          <a href="/post" class="btn">➕ New Post</a>
+          <a href="/myposts" class="btn btn-secondary">📝 My Posts</a>
+          {{end}}
+        </div>
+        <div class="filter-sort">
+          <form method="GET" action="/filtered-posts" class="filter-form">
+            <select name="filter_category" id="filter_category" class="filter-select">
+            <option value="">-- Select a category --</option>
+            <option value="tech">Technology</option>
+            <option value="news">News</option>
+            <option value="discussion">Discussion</option>
+            <option value="programming">Programming</option>
+            <option value="gaming">Gaming</option>
+            <option value="science">Science</option>
+            <option value="art">Art & Design</option>
+            <option value="music">Music</option>
+            <option value="sports">Sports</option>
+            <option value="education">Education</option>
+            </select>
+            <select name="sortby" id="sortby" class="sort-select">
+              <option value="newest">Newest</option>
+              <option value="oldest">Oldest</option>
+              <option value="most_liked">Most Liked</option>
+              <option value="least_liked">Least Liked</option>
+              <option value="most_disliked">Most Disliked</option>
+              <option value="least_disliked">Least Disliked</option>
+            </select>
+            <button type="submit" class="btn btn-primary">Apply</button>
+          </form>
+      </div>
+      
+      <!-- Posts Loop -->
+      {{range .Posts}}
+      <article class="post-card">
+        <header class="post-header">
+          <div class="post-meta">
+            <a href="#" class="username">{{.Username}}</a>
+            <span class="timestamp">{{formatTime .CreatedAt}}</span>
+          </div>
+
+          {{if .Category}}
+          <div class="post-category">
+            <span class="category-tag">{{.Category}}</span>
+          </div>
+          {{end}}
+        </header>
+
+        <div class="post-content">{{.PostText}}</div>
+
+        <div class="post-actions">
+          {{if $.IsGuest}}
+          <!-- Guest can see counts, but not interact -->
+          <span class="like-count">👍 {{.LikeCount}}</span>
+          <span class="dislike-count">👎 {{.DislikeCount}}</span>
+          <p class="text-muted">Login to like or dislike posts</p>
+          {{else}}
+          <!-- Logged in can interact -->
+          <form method="POST" action="/like">
+            <input type="hidden" name="post_id" value="{{.PostID}}" />
+            <button type="submit" class="like-btn">👍 {{.LikeCount}}</button>
+          </form>
+          <form method="POST" action="/dislike">
+            <input type="hidden" name="post_id" value="{{.PostID}}" />
+            <button type="submit" class="like-btn">👎 {{.DislikeCount}}</button>
+          </form>
+          {{end}}
+        </div>
+        <!-- Comment Section -->
+        <div class="comment-section">
+          {{if $.IsGuest}}
+          <p class="text-muted">Login to leave a comment</p>
+          {{else}}
+          <form method="POST" action="/comment" class="comment-form">
+            <input type="hidden" name="post_id" value="{{.PostID}}" />
+            <div class="form-group">
+              <textarea
+                name="comment_text"
+                placeholder="Write a comment..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="comment-btn">Reply</button>
+          </form>
+          {{end}}
+
+          <!-- Display existing comments -->
+          <div class="comment-list">
+            {{if .Comments}} {{range .Comments}}
+            <div class="comment-item">
+              <div class="comment-header">
+                <div class="comment-author">{{.Username}}</div>
+                <span class="comment-timestamp">{{formatTime .CreatedAt}}</span>
+              </div>
+              <div class="comment-text">{{.Text}}</div>
+            </div>
+            {{end}} {{else}}
+            <p class="text-muted">No comments yet. Be the first to comment!</p>
+            {{end}}
+          </div>
+        </div>
+      </article>
+      {{end}}
+
+      <!-- Empty feed state -->
+      {{if not .Posts}}
+      <div class="empty-state">
+        <p>No posts yet. Be the first to share something!</p>
+      </div>
+      {{end}}
+
+      <footer class="footer-text">
+        <p>CyberForum - Secure communication platform</p>
+      </footer>
+    </div>
+  </body>
+</html>

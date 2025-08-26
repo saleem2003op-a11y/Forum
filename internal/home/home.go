@@ -18,7 +18,7 @@ func MainPage(w http.ResponseWriter, r *http.Request) {
 	isGuest := (userID == -1)
 
 	const sql = `
-		SELECT p.Post_ID, u.User_Name, p.Post_Text, p.Created_At,
+		SELECT p.Post_ID, u.User_Name, p.Post_Text, p.Category, p.Created_At,
 		COALESCE(SUM(CASE WHEN pl.Post_Like = 1 THEN 1 ELSE 0 END), 0)  AS like_count,
 		COALESCE(SUM(CASE WHEN pl.Post_Like = 0 THEN 1 ELSE 0 END), 0)  AS dislike_count
 		FROM posts p
@@ -38,7 +38,7 @@ func MainPage(w http.ResponseWriter, r *http.Request) {
 	var posts []models.Post
 	for rows.Next() {
 		var p models.Post
-		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.CreatedAt, &p.LikeCount, &p.DislikeCount); err != nil {
+		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.Category, &p.CreatedAt, &p.LikeCount, &p.DislikeCount); err != nil {
 			log.Println("Error scanning post:", err)
 			continue
 		}

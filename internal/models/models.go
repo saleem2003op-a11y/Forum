@@ -12,6 +12,7 @@ type Post struct {
 	PostID       int
 	Username     string
 	PostText     string
+	Category     string
 	CreatedAt    time.Time
 	Comments     []Comment
 	LikeCount    int

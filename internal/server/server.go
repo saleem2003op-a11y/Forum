@@ -2,6 +2,7 @@ package server
 
 import (
 	"forum/internal/comment"
+	"forum/internal/filter"
 	"forum/internal/home"
 	"forum/internal/landing"
 	"forum/internal/login"
@@ -30,6 +31,7 @@ func Server() {
 	mux.HandleFunc("/like", post.Like)
 	mux.HandleFunc("/dislike", post.DisLike)
 	mux.HandleFunc("/profile", home.Profile)
+	mux.HandleFunc("/filtered-posts", filter.FilteredPosts)
 
 	// Static files
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./static"))))

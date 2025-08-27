@@ -27,6 +27,7 @@ func Server() {
 	mux.HandleFunc("/like", post.Like)
 	mux.HandleFunc("/dislike", post.DisLike)
 	mux.HandleFunc("/profile", home.Profile)
+	mux.HandleFunc("/mylikes", post.MyLikes)
 
 	// Static files
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./static"))))

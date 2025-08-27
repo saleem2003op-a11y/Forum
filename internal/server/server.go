@@ -1,6 +1,7 @@
 package server
 
 import (
+		"forum/internal/verify"
 	"forum/internal/comment"
 	"forum/internal/filter"
 	"forum/internal/home"
@@ -32,7 +33,9 @@ func Server() {
 	mux.HandleFunc("/dislike", post.DisLike)
 	mux.HandleFunc("/profile", home.Profile)
 	mux.HandleFunc("/filtered-posts", filter.FilteredPosts)
-
+	mux.HandleFunc("/verify", verify.Show)
+	mux.HandleFunc("/verify/submit", verify.Submit)
+	mux.HandleFunc("/verify/cancel", verify.Cancel)
 	// Static files
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./static"))))
 

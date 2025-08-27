@@ -46,7 +46,7 @@ func RateLimit(next http.Handler) http.Handler {
 		}
 		v.Requests = filtered
 
-		if len(v.Requests) >= 5 {
+		if len(v.Requests) >= 10 {
 			mu.Unlock()
 			http.Error(w, "Too Many Requests", http.StatusTooManyRequests)
 			return

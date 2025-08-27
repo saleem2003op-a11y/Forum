@@ -30,7 +30,6 @@ CREATE TABLE IF NOT EXISTS user_roles (
 	User_Role_Text TEXT
 );
 
-
 CREATE TABLE IF NOT EXISTS users (
 	User_ID INTEGER PRIMARY KEY AUTOINCREMENT,
 	User_Name TEXT NOT NULL,
@@ -38,7 +37,9 @@ CREATE TABLE IF NOT EXISTS users (
 	Email TEXT NOT NULL UNIQUE,
 	First_Name TEXT,
 	Last_Name TEXT,
-	DOB,
+	Email_Verified INTEGER DEFAULT 0, -- 0 = not verified, 1 = verified
+	Email_OTP TEXT, -- latest 6-digit OTP code
+	DOB TEXT,  -- FIXED: Added TEXT data type
 	User_Role_ID INTEGER,
 	FOREIGN KEY (User_Role_ID) REFERENCES user_roles(User_Role_ID)
 );

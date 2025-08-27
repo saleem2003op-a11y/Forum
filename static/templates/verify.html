@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <title>Verify Email</title>
+  <link rel="stylesheet" href="/static/styles/main.css"/>
+</head>
+<body>
+  <div class="register-card">
+    <h2>Email Verification</h2>
+
+    {{if .Error}}<div class="error-message">{{.Error}}</div>{{end}}
+    {{if .Info}}<div class="info-message">{{.Info}}</div>{{end}}
+
+    <form method="POST" action="/verify/submit">
+      <input type="hidden" name="email" value="{{.Email}}"/>
+      <div class="form-group">
+        <label>6‑digit code</label>
+        <input type="text" name="code" maxlength="6" required placeholder="123456"/>
+      </div>
+      <button class="submit-btn" type="submit">Verify</button>
+    </form>
+    <form method="post" action="/verify/cancel" style="margin-top:1rem">
+  <input type="hidden" name="email" value="{{.Email}}">
+  <button type="submit">I can’t find the code — start over</button>
+</form>
+  </div>
+</body>

@@ -36,6 +36,7 @@ func Server() {
 	mux.HandleFunc("/verify", verify.Show)
 	mux.HandleFunc("/verify/submit", verify.Submit)
 	mux.HandleFunc("/verify/cancel", verify.Cancel)
+	mux.HandleFunc("/mylikes", post.MyLikes)
 	// Static files
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./static"))))
 

@@ -18,25 +18,30 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
-
-	const sql = `
-    SELECT p.Post_ID, u.User_Name, p.Post_Text, p.Created_At,
-    COALESCE(pl.like_count, 0)    AS like_count,
-    COALESCE(pl.dislike_count, 0) AS dislike_count,
-    GROUP_CONCAT(DISTINCT cat.Category_Name) as categories
-    FROM posts p
-    JOIN users u ON u.User_ID = p.User_ID
-	LEFT JOIN (
-    	SELECT 
-        	Post_ID,
-        	SUM(CASE WHEN Post_Like = 1 THEN 1 ELSE 0 END) AS like_count,
-        	SUM(CASE WHEN Post_Like = 0 THEN 1 ELSE 0 END) AS dislike_count
-    	FROM post_likes
-    	GROUP BY Post_ID
-	) pl ON pl.Post_ID = p.Post_ID    LEFT JOIN post_categories pc ON pc.Post_ID = p.Post_ID
-    LEFT JOIN categories cat ON cat.Category_ID = pc.Category_ID
-    GROUP BY p.Post_ID
-    ORDER BY p.Created_At DESC;`
+const sql = `
+SELECT
+  p.Post_ID,
+  u.User_Name,
+  p.Post_Text,
+  p.Created_At,
+  COALESCE(pl.like_count, 0)    AS like_count,
+  COALESCE(pl.dislike_count, 0) AS dislike_count,
+  GROUP_CONCAT(DISTINCT cat.Category_Name) AS categories
+FROM posts p
+JOIN users u ON u.User_ID = p.User_ID
+LEFT JOIN (
+  SELECT 
+    Post_ID,
+    SUM(CASE WHEN Post_Like = 1 THEN 1 ELSE 0 END) AS like_count,
+    SUM(CASE WHEN Post_Like = 0 THEN 1 ELSE 0 END) AS dislike_count
+  FROM post_likes
+  GROUP BY Post_ID
+) pl ON pl.Post_ID = p.Post_ID
+LEFT JOIN post_categories pc ON pc.Post_ID = p.Post_ID
+LEFT JOIN categories cat ON cat.Category_ID = pc.Category_ID
+WHERE p.User_ID = ?                      
+GROUP BY p.Post_ID, u.User_Name, p.Post_Text, p.Created_At
+ORDER BY p.Created_At DESC;`
 
 	rows, err := db.DB.Query(sql, userID)
 	if err != nil {

@@ -1,8 +1,8 @@
 package verify
 
 import (
-	"database/sql"
 	"forum/internal/db"
+	"forum/internal/pending"
 	"html/template"
 	"net/http"
 )
@@ -12,9 +12,10 @@ type pageData struct {
 	Error string
 	Info  string
 }
+
 var (
-    otpAttempts   = make(map[string]int)
-    maxOTPAttempts = 2
+	otpAttempts    = make(map[string]int)
+	maxOTPAttempts = 2
 )
 
 func Show(w http.ResponseWriter, r *http.Request) {
@@ -31,32 +32,33 @@ func Submit(w http.ResponseWriter, r *http.Request) {
 	email := r.FormValue("email")
 	code := r.FormValue("code")
 
-	var stored string
-	err := db.DB.QueryRow(`SELECT Email_OTP FROM users WHERE Email = ?`, email).Scan(&stored)
-	if err != nil {
-		if err == sql.ErrNoRows {
-			render(w, email, "Account not found", "")
-			return
-		}
-		render(w, email, "Server error", "")
+	pu, ok := pending.Get(email)
+	if !ok {
+		render(w, email, "No pending registration. Please register again.", "")
 		return
 	}
-if stored == "" || stored != code {
-    otpAttempts[email]++
-    if otpAttempts[email] >= maxOTPAttempts {
-        // delete only if still unverified
-        _, _ = db.DB.Exec(`DELETE FROM users WHERE Email = ? AND Email_Verified = 0`, email)
-        delete(otpAttempts, email)
-        render(w, email, "Too many invalid attempts. Registration removed — please register again.", "")
-        return
-    }
-    render(w, email, "Invalid code. Try again.", "")
-    return
-}
 
-	// success: mark verified and clear the OTP
-_, _ = db.DB.Exec(`UPDATE users SET Email_Verified = 1, Email_OTP = NULL WHERE Email = ?`, email)
+	if pu.OTP != code {
+		otpAttempts[email]++
+		if otpAttempts[email] >= maxOTPAttempts {
+			pending.Delete(email)
+			render(w, email, "Too many invalid attempts. Please register again.", "")
+			return
+		}
+		render(w, email, "Invalid code. Try again.", "")
+		return
+	}
+
+	if err := db.AddUser(pu.Username, pu.Email, pu.Password, pu.FirstName, pu.LastName); err != nil {
+		render(w, email, "Could not create user", "")
+		return
+	}
+
+	pending.Delete(email)
+	delete(otpAttempts, email)
+
 	http.Redirect(w, r, "/login", http.StatusSeeOther)
+
 }
 
 func Cancel(w http.ResponseWriter, r *http.Request) {
@@ -65,19 +67,8 @@ func Cancel(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	email := r.FormValue("email")
-	if email == "" {
-		http.Redirect(w, r, "/register", http.StatusSeeOther)
-		return
-	}
-
-	// Delete only if still unverified (safety)
-	_, _ = db.DB.Exec(`DELETE FROM users WHERE Email = ? AND Email_Verified = 0`, email)
-
-	// If you keep in-memory OTP attempt counters, clear them here:
-	// delete(otpAttempts, email)
-
 	http.Redirect(w, r, "/register", http.StatusSeeOther)
+	return
 }
 
 func render(w http.ResponseWriter, email, errMsg, info string) {

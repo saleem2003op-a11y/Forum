@@ -9,6 +9,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"forum/internal/pending"
 )
 
 type RegisterPageData struct {
@@ -98,28 +99,26 @@ func Register(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		
-		err := db.AddUser(username, email, password, firstName, lastName)
-		if err != nil {
-			tmpl.Execute(w, RegisterPageData{Error: err.Error()})
-			return
-		}
+	
 
-		otp := auth.Generate6()
-		log.Printf("Generated OTP for %s: %s", email, otp) // Debug log
+otp := auth.Generate6()
+log.Printf("Generated OTP for %s: %s", email, otp)
 
-		if _, err := db.DB.Exec(`UPDATE users SET Email_OTP = ? WHERE Email = ?`, otp, email); err != nil {
-    log.Printf("Failed to save OTP k kkkkkkk: %v", err)
-    tmpl.Execute(w, RegisterPageData{Error: "Could not save OTP"})
-    return
-}
-
-log.Printf("Attempting to send OTP to %s", email)
 if err := auth.SendOTP(email, otp); err != nil {
-    log.Printf("SMTP SendOTP failed for %s: %v", email, err)
-    tmpl.Execute(w, RegisterPageData{Error: "Could not send verification email. Please try again."})
+    tmpl.Execute(w, RegisterPageData{Error: "Could not send verification email"})
     return
 }
+
+// Save in memory instead of DB
+pending.Put(&pending.User{
+    FirstName: firstName,
+    LastName:  lastName,
+    Username:  username,
+    Email:     email,
+    Password:  password,
+    OTP:       otp,
+})
+
 
 log.Printf("✅ OTP sent successfully to %s", email)
 

@@ -72,6 +72,19 @@ CREATE TABLE IF NOT EXISTS posts (
 	FOREIGN KEY (Image_ID) REFERENCES images(Image_ID)
 );
 
+CREATE TABLE IF NOT EXISTS categories (
+    Category_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+    Category_Name TEXT UNIQUE NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS post_categories (
+    Post_ID INTEGER,
+    Category_ID INTEGER,
+    PRIMARY KEY (Post_ID, Category_ID),
+    FOREIGN KEY (Post_ID) REFERENCES posts(Post_ID),
+    FOREIGN KEY (Category_ID) REFERENCES categories(Category_ID)
+);
+
 CREATE TABLE IF NOT EXISTS comments (
 	Comment_ID INTEGER PRIMARY KEY AUTOINCREMENT,
 	Comment_Text TEXT,

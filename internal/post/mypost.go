@@ -7,6 +7,7 @@ import (
 	"html/template"
 	"log"
 	"net/http"
+	"strings"
 )
 
 func MyPost(w http.ResponseWriter, r *http.Request) {
@@ -18,15 +19,24 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	const sql = `SELECT p.Post_ID, u.User_Name, p.Post_Text, p.Category, p.Created_At,
-		 COALESCE(SUM(CASE WHEN pl.Post_Like = 1 THEN 1 ELSE 0 END), 0)  AS like_count,
-		 COALESCE(SUM(CASE WHEN pl.Post_Like = 0 THEN 1 ELSE 0 END), 0)  AS dislike_count
-		 FROM posts p
-		 JOIN users u ON p.User_ID = u.User_ID
-		 LEFT JOIN post_likes pl ON pl.Post_ID = p.Post_ID
-		 WHERE p.User_ID = ?
-		 GROUP BY p.Post_ID
-		 ORDER BY p.Created_At DESC`
+	const sql = `
+    SELECT p.Post_ID, u.User_Name, p.Post_Text, p.Created_At,
+    COALESCE(pl.like_count, 0)    AS like_count,
+    COALESCE(pl.dislike_count, 0) AS dislike_count,
+    GROUP_CONCAT(DISTINCT cat.Category_Name) as categories
+    FROM posts p
+    JOIN users u ON u.User_ID = p.User_ID
+	LEFT JOIN (
+    	SELECT 
+        	Post_ID,
+        	SUM(CASE WHEN Post_Like = 1 THEN 1 ELSE 0 END) AS like_count,
+        	SUM(CASE WHEN Post_Like = 0 THEN 1 ELSE 0 END) AS dislike_count
+    	FROM post_likes
+    	GROUP BY Post_ID
+	) pl ON pl.Post_ID = p.Post_ID    LEFT JOIN post_categories pc ON pc.Post_ID = p.Post_ID
+    LEFT JOIN categories cat ON cat.Category_ID = pc.Category_ID
+    GROUP BY p.Post_ID
+    ORDER BY p.Created_At DESC;`
 
 	rows, err := db.DB.Query(sql, userID)
 	if err != nil {
@@ -39,12 +49,23 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 	var myposts []models.Post
 	for rows.Next() {
 		var p models.Post
-		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.Category, &p.CreatedAt, &p.LikeCount, &p.DislikeCount); err != nil {
-			log.Println("Error scanning user post:", err)
+		var categoriesString string
+
+		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.CreatedAt,
+			&p.LikeCount, &p.DislikeCount, &categoriesString); err != nil {
+			log.Println("Error scanning post:", err)
 			continue
 		}
 
-		
+		if categoriesString != "" {
+			p.Categories = strings.Split(categoriesString, ",")
+			for i, cat := range p.Categories {
+				p.Categories[i] = strings.TrimSpace(cat)
+			}
+		} else {
+			p.Categories = []string{}
+		}
+
 		commentRows, cerr := db.DB.Query(`
 			SELECT u.User_Name, c.Comment_Text, c.Created_At
 			FROM comments c
@@ -75,7 +96,6 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 		log.Println("Row iteration error:", err)
 	}
 
-	
 	tmpl, err := template.New("myposts.html").Funcs(utils.TemplateFuncs).ParseFiles("static/templates/myposts.html")
 	if err != nil {
 		log.Println("Template parse error:", err)

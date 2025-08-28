@@ -27,9 +27,11 @@
             <span class="timestamp">{{formatTime .CreatedAt}}</span>
           </div>
 
-          {{if .Category}}
+          {{if .Categories}}
           <div class="post-category">
-            <span class="category-tag">{{.Category}}</span>
+            {{range .Categories}}
+            <span class="category-tag">{{.}}</span>
+            {{end}}
           </div>
           {{end}}
         </header>

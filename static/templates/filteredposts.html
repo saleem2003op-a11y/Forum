@@ -27,19 +27,22 @@
         </div>
         <div class="filter-sort">
           <form method="GET" action="/filtered-posts" class="filter-form">
-            <select name="filter_category" id="filter_category" class="filter-select">
-            <option value="">-- Select a category --</option>
-            <option value="tech">Technology</option>
-            <option value="news">News</option>
-            <option value="discussion">Discussion</option>
-            <option value="programming">Programming</option>
-            <option value="gaming">Gaming</option>
-            <option value="science">Science</option>
-            <option value="art">Art & Design</option>
-            <option value="music">Music</option>
-            <option value="sports">Sports</option>
-            <option value="education">Education</option>
-            </select>
+            <details class="dropdown">
+              <summary class="dropdown-label">Select categories</summary>
+              <div class="dropdown-content">
+                <label><input type="checkbox" name="categories" value="general" checked> All Categories</label>
+                <label><input type="checkbox" name="categories" value="tech"> Technology</label>
+                <label><input type="checkbox" name="categories" value="news"> News</label>
+                <label><input type="checkbox" name="categories" value="discussion"> Discussion</label>
+                <label><input type="checkbox" name="categories" value="programming"> Programming</label>
+                <label><input type="checkbox" name="categories" value="gaming"> Gaming</label>
+                <label><input type="checkbox" name="categories" value="science"> Science</label>
+                <label><input type="checkbox" name="categories" value="art"> Art </label>
+                <label><input type="checkbox" name="categories" value="music"> Music</label>
+                <label><input type="checkbox" name="categories" value="sports"> Sports</label>
+                <label><input type="checkbox" name="categories" value="education"> Education</label>
+              </div>
+            </details>
             <select name="sortby" id="sortby" class="sort-select">
               <option value="newest">Newest</option>
               <option value="oldest">Oldest</option>
@@ -61,9 +64,11 @@
             <span class="timestamp">{{formatTime .CreatedAt}}</span>
           </div>
 
-          {{if .Category}}
+          {{if .Categories}}
           <div class="post-category">
-            <span class="category-tag">{{.Category}}</span>
+            {{range .Categories}}
+            <span class="category-tag">{{.}}</span>
+            {{end}}
           </div>
           {{end}}
         </header>

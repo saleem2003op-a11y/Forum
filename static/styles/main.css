@@ -279,6 +279,46 @@ h4::before {
 }
 .btn-logout:active { transform: translateY(0) scale(1); }
 
+.dropdown {
+  display: inline-block;
+  position: relative;
+  width: 200px;
+}
+
+.dropdown-label {
+  display: block;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  background: #fff;
+}
+
+.dropdown[open] .dropdown-label {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  border: 1px solid #ccc;
+  border-top: none;
+  background: #fff;
+  max-height: 200px;
+  overflow-y: auto;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+
+
 
 /* Card Components */
 .post-card,

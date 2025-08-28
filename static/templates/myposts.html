@@ -1,94 +1,148 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CyberForum // My Posts</title>
     <link rel="stylesheet" href="/static/styles/main.css" />
-  </head>
-  <body>
+</head>
+<body>
     <div class="container">
-      <h1>My Posts</h1>
-
-      <!-- Action Bar -->
-      <div class="action-bar">
-        <div class="action-buttons">
-          <a href="/home" class="btn">← Back to Home</a>
-          <a href="/post" class="btn btn-secondary">➕ New Post</a>
-        </div>
-      </div>
-
-      <!-- Posts Loop -->
-      {{range .}}
-      <article class="post-card">
-        <header class="post-header">
-          <div class="post-meta">
-            <a href="#" class="username">{{.Username}}</a>
-            <span class="timestamp">{{formatTime .CreatedAt}}</span>
-          </div>
-
-          {{if .Categories}}
-          <div class="post-category">
-            {{range .Categories}}
-            <span class="category-tag">{{.}}</span>
-            {{end}}
-          </div>
-          {{end}}
+        <!-- Header -->
+        <header>
+            <div class="logo">CyberForum</div>
+            <div class="auth-buttons">
+                <a href="/profile" class="login-btn">Profile</a>
+                <a href="/logout" class="cta-secondary">Logout</a>
+            </div>
         </header>
 
-        <div class="post-content">{{.PostText}}</div>
+        <!-- Main Content -->
+        <div class="posts-content">
+            <div class="posts-header">
+                <div class="page-title">
+                    <h1 class="posts-main-title">My Posts</h1>
+                    <p class="posts-subtitle">Your personal archive of shared intelligence and discussions</p>
+                </div>
 
-        <!-- Actions -->
-        <div class="post-actions">
-          <form method="POST" action="/like">
-            <input type="hidden" name="post_id" value="{{.PostID}}" />
-            <button type="submit" class="like-btn">👍 {{.LikeCount}}</button>
-          </form>
-          <form method="POST" action="/dislike">
-            <input type="hidden" name="post_id" value="{{.PostID}}" />
-            <button type="submit" class="like-btn">👎 {{.DislikeCount}}</button>
-          </form>
+                <!-- Action Bar -->
+                <div class="action-bar">
+                    <div class="action-buttons">
+                        <a href="/home" class="btn-back">← Back to Home</a>
+                        <a href="/post" class="btn-new-post">➕ New Post</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Posts Container -->
+            <div class="posts-container">
+                <!-- Posts Loop -->
+                {{range .}}
+                <article class="post-card">
+                    <header class="post-header">
+                        <div class="post-meta">
+                            <div class="post-author">
+                                <div class="author-avatar">{{slice .Username 0 1}}</div>
+                                <a href="#" class="username">{{.Username}}</a>
+                            </div>
+                            <div class="post-timestamp">
+                                <span class="timestamp">{{formatTime .CreatedAt}}</span>
+                                <div class="post-badge">Your Post</div>
+                            </div>
+                        </div>
+                    </header>
+
+                    <div class="post-content">{{.PostText}}</div>
+
+                    <!-- Post Actions -->
+                    <div class="post-actions">
+                        <div class="engagement-actions">
+                            <form method="POST" action="/like" class="action-form">
+                                <input type="hidden" name="post_id" value="{{.PostID}}">
+                                <button type="submit" class="like-btn">
+                                    <span class="action-icon">👍</span>
+                                    <span class="action-count">{{.LikeCount}}</span>
+                                </button>
+                            </form>
+                            <form method="POST" action="/dislike" class="action-form">
+                                <input type="hidden" name="post_id" value="{{.PostID}}">
+                                <button type="submit" class="dislike-btn">
+                                    <span class="action-icon">👎</span>
+                                    <span class="action-count">{{.DislikeCount}}</span>
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Comment Section -->
+                    <div class="comment-section">
+                        <div class="comment-header">
+                            <span class="comment-title">Discussion</span>
+                        </div>
+
+                        <!-- Add Comment Form -->
+                        <form method="POST" action="/comment" class="comment-form">
+                            <input type="hidden" name="post_id" value="{{.PostID}}">
+                            <div class="comment-input-group">
+                                <textarea 
+                                    name="comment_text" 
+                                    class="comment-textarea"
+                                    placeholder="Share your insights on this post..." 
+                                    required
+                                ></textarea>
+                                <button type="submit" class="comment-btn">Reply</button>
+                            </div>
+                        </form>
+
+                        <!-- Display existing comments -->
+                        <div class="comment-list">
+                            {{if .Comments}}
+                                {{range .Comments}}
+                                <div class="comment-item">
+                                    <div class="comment-meta">
+                                        <div class="comment-avatar">{{slice .Username 0 1}}</div>
+                                        <div class="comment-author">{{.Username}}</div>
+                                    </div>
+                                    <div class="comment-text">{{.Text}}</div>
+                                </div>
+                                {{end}}
+                            {{else}}
+                            <div class="no-comments">
+                                <div class="no-comments-icon">💬</div>
+                                <p class="no-comments-text">No comments yet. Be the first to share your thoughts!</p>
+                            </div>
+                            {{end}}
+                        </div>
+                    </div>
+                </article>
+                {{end}}
+
+                <!-- Empty state -->
+                {{if not .}}
+                <div class="empty-state">
+                    <div class="empty-state-icon">📝</div>
+                    <h3 class="empty-state-title">No Posts Yet</h3>
+                    <p class="empty-state-text">You haven't shared any intelligence yet. Start contributing to the community!</p>
+                    <a href="/post" class="empty-state-cta">Create Your First Post</a>
+                </div>
+                {{end}}
+            </div>
+
+            <!-- Footer -->
+            <footer class="posts-footer">
+                <div class="footer-content">
+                    <p class="footer-description">Your personal archive of contributions to the CyberForum community</p>
+                    <div class="footer-stats">
+                        <span class="footer-stat">Secure • Private • Professional</span>
+                    </div>
+                </div>
+            </footer>
         </div>
 
-        <!-- Comment Section -->
-        <div class="comment-section">
-          <form method="POST" action="/comment" class="comment-form">
-            <input type="hidden" name="post_id" value="{{.PostID}}" />
-            <div class="form-group">
-              <textarea
-                name="comment_text"
-                placeholder="Write a comment..."
-                required
-              ></textarea>
-            </div>
-            <button type="submit" class="comment-btn">Reply</button>
-          </form>
-
-          <!-- Display existing comments -->
-          <div class="comment-list">
-            {{if .Comments}} {{range .Comments}}
-            <div class="comment-item">
-              <div class="comment-author">{{.Username}}</div>
-              <div class="comment-text">{{.Text}}</div>
-            </div>
-            {{end}} {{else}}
-            <p class="text-muted">No comments yet. Be the first to comment!</p>
-            {{end}}
-          </div>
+        <!-- Trust Badge -->
+        <div class="security-badge">
+          Your Data. Your Posts. Your Security.
         </div>
-      </article>
-      {{end}}
-
-      <!-- Empty state -->
-      {{if not .}}
-      <div class="empty-state">
-        <p>You haven't posted anything yet. Start sharing your thoughts!</p>
-      </div>
-      {{end}}
-
-      <footer class="footer-text">
-        <p>Your personal post archive</p>
-      </footer>
     </div>
-  </body>
+</body>
 </html>

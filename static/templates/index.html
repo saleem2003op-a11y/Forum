@@ -1,60 +1,194 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Register // Create Access</title>
-  <link rel="stylesheet" href="/static/styles/main.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register // Create Access</title>
+    <link rel="stylesheet" href="/static/styles/main.css" />
 </head>
 <body>
-  <div class="container">
-    <div class="register-card">
-      <h2>Create Your Account</h2>  
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">CyberForum</div>
+            <div class="auth-buttons">
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/home" class="cta-secondary">Continue as Guest</a>
+            </div>
+        </header>
 
-      {{if .Error}}
-        <div class="error-message">
-          {{.Error}}
-        </div>
-      {{end}}
+        <!-- Main Content -->
+        <div class="register-content">
+            <div class="register-form-container">
+                <div class="register-header">
+                    <div class="register-badge">
+                        Account Creation Portal
+                    </div>
+                    
+                    <h1 class="register-title">Create Your Account</h1>
+                    
+                    <p class="register-subtitle">
+                        Join the elite cybersecurity community. Your secure access to critical threat intelligence starts here.
+                    </p>
+                </div>
 
-      <form method="POST" action="/register">
-        <div class="form-group">
-          <label for="firstname">First Name</label>
-          <input type="text" id="firstname" name="firstname" required />
+                <!-- Error Message -->
+                {{if .Error}}
+                <div class="error-message">
+                    <div class="error-icon">⚠️</div>
+                    <span>{{.Error}}</span>
+                </div>
+                {{end}}
+
+                <!-- Register Form -->
+                <form class="register-form" method="POST" action="/register">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstname" class="form-label">First Name</label>
+                            <input 
+                                type="text" 
+                                id="firstname" 
+                                name="firstname" 
+                                class="form-input" 
+                                placeholder="Enter your first name"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="lastname" class="form-label">Last Name</label>
+                            <input 
+                                type="text" 
+                                id="lastname" 
+                                name="lastname" 
+                                class="form-input" 
+                                placeholder="Enter your last name"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="username" class="form-label">Username</label>
+                        <input 
+                            type="text" 
+                            id="username" 
+                            name="username" 
+                            class="form-input" 
+                            placeholder="Choose a unique username"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input 
+                            type="email" 
+                            id="email" 
+                            name="email" 
+                            class="form-input" 
+                            placeholder="Enter your email address"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="password" class="form-label">Password</label>
+                            <input 
+                                type="password" 
+                                id="password" 
+                                name="password" 
+                                class="form-input" 
+                                placeholder="Create a strong password"
+                                required
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="confirm" class="form-label">Confirm Password</label>
+                            <input 
+                                type="password" 
+                                id="confirm" 
+                                name="confirm" 
+                                class="form-input" 
+                                placeholder="Confirm your password"
+                                required
+                            />
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="register-submit-btn">
+                            Initialize Account
+                        </button>
+                        
+                        <div class="register-footer">
+                            <p class="footer-text">Already have an account? <a href="/login" class="alt-link">Login</a></p>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Security Benefits Panel -->
+            <div class="security-benefits-panel">
+                <div class="security-benefits-header">Join the Elite Network</div>
+                
+                <div class="benefits-list">
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🎯</div>
+                        <div class="benefit-content">
+                            <h4>Exclusive Threat Intelligence</h4>
+                            <p>Access real-time threat feeds and analysis from top security researchers worldwide.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🛡️</div>
+                        <div class="benefit-content">
+                            <h4>Advanced Security Tools</h4>
+                            <p>Leverage cutting-edge cybersecurity tools and frameworks developed by the community.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">🤝</div>
+                        <div class="benefit-content">
+                            <h4>Expert Collaboration</h4>
+                            <p>Connect with verified security professionals and collaborate on critical security challenges.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="benefit-item">
+                        <div class="benefit-icon">📊</div>
+                        <div class="benefit-content">
+                            <h4>Career Development</h4>
+                            <p>Advance your cybersecurity career with exclusive job opportunities and skill assessments.</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="trust-indicators">
+                    <div class="trust-stat">
+                        <span class="trust-number">50K+</span>
+                        <span class="trust-label">Active Members</span>
+                    </div>
+                    <div class="trust-stat">
+                        <span class="trust-number">500+</span>
+                        <span class="trust-label">Fortune 500 Companies</span>
+                    </div>
+                    <div class="trust-stat">
+                        <span class="trust-number">24/7</span>
+                        <span class="trust-label">Global Coverage</span>
+                    </div>
+                </div>
+            </div>
         </div>
-        
-        <div class="form-group">
-          <label for="lastname">Last Name</label>
-          <input type="text" id="lastname" name="lastname" required />
-        </div>    
-        
-        <div class="form-group">
-          <label for="username">Username</label>
-          <input type="text" id="username" name="username" required />
+
+        <!-- Trust Badge -->
+        <div class="security-badge">
+          Secured. Verified. Trusted.
         </div>
-        
-        <div class="form-group">
-          <label for="email">Email</label>
-          <input type="email" id="email" name="email" required />
-        </div>
-        
-        <div class="form-group">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" required />
-        </div>
-        
-        <div class="form-group">
-          <label for="confirm">Confirm Password</label>
-          <input type="password" id="confirm" name="confirm" required />
-        </div>
-        
-        <button type="submit" class="submit-btn">Initialize Account</button>
-      </form>
-      
-      <div class="footer-text">
-        Already have an account? <a href="/login">Login</a>
-      </div>
     </div>
-  </div>
 </body>
 </html>

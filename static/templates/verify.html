@@ -1,28 +1,145 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="utf-8"/>
-  <title>Verify Email</title>
-  <link rel="stylesheet" href="/static/styles/main.css"/>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email - CyberForum</title>
+    <link rel="stylesheet" href="/static/styles/main.css" />
 </head>
 <body>
-  <div class="register-card">
-    <h2>Email Verification</h2>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">CyberForum</div>
+            <div class="auth-buttons">
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/register" class="signup-btn">Create Account</a>
+            </div>
+        </header>
 
-    {{if .Error}}<div class="error-message">{{.Error}}</div>{{end}}
-    {{if .Info}}<div class="info-message">{{.Info}}</div>{{end}}
+        <!-- Verification Content -->
+        <div class="verify-content">
+            <div class="verify-header-section">
+                <div class="verify-badge">
+                    <span class="badge-icon">📧</span>
+                    <span class="badge-text">Account Security Verification</span>
+                </div>
+                
+                <h1 class="verify-title">Email Verification</h1>
+                
+                <p class="verify-subtitle">
+                    We've sent a 6-digit verification code to your email address. Please enter it below to secure your account.
+                </p>
+            </div>
 
-    <form method="POST" action="/verify/submit">
-      <input type="hidden" name="email" value="{{.Email}}"/>
-      <div class="form-group">
-        <label>6‑digit code</label>
-        <input type="text" name="code" maxlength="6" required placeholder="123456"/>
-      </div>
-      <button class="submit-btn" type="submit">Verify</button>
-    </form>
-    <form method="post" action="/verify/cancel" style="margin-top:1rem">
-  <input type="hidden" name="email" value="{{.Email}}">
-  <button type="submit">I can’t find the code — start over</button>
-</form>
-  </div>
+            <!-- Verification Card -->
+            <div class="post-card verify-card">
+                <!-- Error Messages -->
+                {{if .Error}}
+                <div class="error-message">
+                    <div class="error-icon">⚠️</div>
+                    <span>{{.Error}}</span>
+                </div>
+                {{end}}
+
+                <!-- Info Messages -->
+                {{if .Info}}
+                <div class="info-message">
+                    <div class="info-icon">ℹ️</div>
+                    <span>{{.Info}}</span>
+                </div>
+                {{end}}
+
+                <!-- Verification Form -->
+                <form method="POST" action="/verify/submit" class="verify-form">
+                    <input type="hidden" name="email" value="{{.Email}}">
+                    
+                    <div class="form-group">
+                        <label for="code" class="form-label">
+                            <span class="label-icon">🔐</span>
+                            <span class="label-text">6-Digit Verification Code</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="code"
+                            name="code" 
+                            class="form-input verify-code-input"
+                            maxlength="6" 
+                            required 
+                            placeholder="123456"
+                            autocomplete="one-time-code"
+                        />
+                        <div class="input-hint">
+                            <span class="hint-text">Check your email for the 6-digit security code</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn verify-submit-btn">
+                        <span class="btn-icon">✓</span>
+                        <span class="btn-text">Verify Account</span>
+                    </button>
+                </form>
+
+                <!-- Alternative Actions -->
+                <div class="verify-actions">
+                    <form method="POST" action="/verify/cancel" class="cancel-form">
+                        <input type="hidden" name="email" value="{{.Email}}">
+                        <button type="submit" class="cancel-btn">
+                            <span class="cancel-icon">🔄</span>
+                            <span class="cancel-text">I can't find the code — start over</span>
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Security Info -->
+                <div class="verify-security-info">
+                    <div class="security-note">
+                        <span class="security-icon">🛡️</span>
+                        <span class="security-text">This verification step protects your account from unauthorized access</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help Panel -->
+            <div class="help-panel">
+                <div class="help-header">
+                    <span class="help-icon">❓</span>
+                    <span class="help-title">Need Help?</span>
+                </div>
+                
+                <div class="help-items">
+                    <div class="help-item">
+                        <span class="help-check">•</span>
+                        <span class="help-text">Check your email inbox and spam folder</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-check">•</span>
+                        <span class="help-text">The code expires after 15 minutes</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-check">•</span>
+                        <span class="help-text">Make sure to enter all 6 digits</span>
+                    </div>
+                    <div class="help-item">
+                        <span class="help-check">•</span>
+                        <span class="help-text">Use "start over" if you need a new code</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer-text">
+                <p>Email verification is required for account security and compliance.</p>
+                <div class="footer-meta">
+                    <span class="footer-note">Your email address: {{.Email}}</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Security Badge -->
+        <div class="security-badge">
+          Verify. Secure. Access.
+        </div>
+    </div>
 </body>
+</html>

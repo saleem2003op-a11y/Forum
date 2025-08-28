@@ -1,54 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>CyberForum // Profile</title>
-  <link rel="stylesheet" href="/static/styles/main.css" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CyberForum // Profile</title>
+    <link rel="stylesheet" href="/static/styles/main.css" />
 </head>
 <body>
-  <div class="container">
-    <h1>User Profile</h1>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">CyberForum</div>
+            <div class="auth-buttons">
+                <a href="/home" class="btn-back">← Back to Home</a>
+                <a href="/myposts" class="login-btn">My Posts</a>
+                <a href="/mylikes" class="login-btn">My Likes</a>
+                <a href="/logout" class="logout-btn">Logout</a>
+            </div>
+        </header>
 
-    <!-- Action Bar -->
-    <div class="action-bar">
-      <div class="action-buttons">
-        <a href="/home" class="btn">← Back to Home</a>
-        <a href="/myposts" class="btn btn-secondary">📝 My Posts</a>
-        <a href="/mylikes" class="btn btn-secondary"> ♡ My Likes</a>
-        <a href="/logout" class="btn btn-logout logout-btn">⎋ Logout</a>
-      </div>
+        <!-- Profile Content -->
+        <div class="profile-page">
+            <!-- Profile Header -->
+            <div class="profile-header-section">
+                <h1 class="profile-page-title">User Profile</h1>
+            </div>
+
+
+            <!-- Profile Card -->
+            <div class="post-card profile-main-card">
+                <!-- Profile Header Info -->
+                <div class="profile-info">
+                    <div class="avatar-container">
+                        <img src="/static/avatar/hacker.avif" alt="User Avatar" class="profile-avatar" />
+                        <div class="avatar-status">
+                            <div class="status-dot"></div>
+                        </div>
+                    </div>
+                    <div class="profile-identity">
+                        <h2 class="profile-username">{{.Username}}</h2>
+                        <div class="profile-role">CyberForum Member</div>
+                        <div class="profile-stats">
+                            <div class="stat-chip">Active Status</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Profile Details Grid -->
+                <div class="profile-details">
+                    <div class="detail-item">
+                        <div class="detail-header">
+                            <div class="detail-icon">✉️</div>
+                            <h4 class="detail-title">Email Address</h4>
+                        </div>
+                        <p class="detail-value">{{.Email}}</p>
+                    </div>
+
+                    <div class="detail-item">
+                        <div class="detail-header">
+                            <div class="detail-icon">🏷️</div>
+                            <h4 class="detail-title">Full Name</h4>
+                        </div>
+                        <p class="detail-value">{{.FirstName}} {{.LastName}}</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Profile Footer -->
+            <footer class="footer-text">
+                <p>Profile data encrypted and secure.</p>
+                <div class="footer-meta">
+                    <span class="footer-note">Every file secured using cutting-edge encryption technology, ensuring absolute protection against cyber threats</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Security Badge -->
+        <div class="security-badge">
+          Your Profile. Your Security.
+        </div>
     </div>
-
-    <!-- Profile Card -->
-    <div class="post-card">
-      <div class="profile-info">
-        <img src="/static/avatar/hacker.avif" alt="User Avatar" class="profile-avatar" />
-        <h2 class="profile-username">{{.Username}}</h2>
-      </div>
-
-      <!-- Profile Details -->
-      <div class="profile-details">
-        <div class="detail-item">
-          <h4>Email Address</h4>
-          <p>{{.Email}}</p>
-        </div>
-
-        <div class="detail-item">
-          <h4>Full Name</h4>
-          <p>{{.FirstName}} {{.LastName}}</p>
-        </div>
-
-        <div class="detail-item">
-          <h4>Account Status</h4>
-          <p class="text-accent">Active</p>
-        </div>
-      </div>
-    </div>
-
-    <footer class="footer-text">
-      <p>Profile data encrypted and secure.</p>
-    </footer>
-  </div>
 </body>
 </html>

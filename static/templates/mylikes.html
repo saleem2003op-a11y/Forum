@@ -3,20 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>CyberForum // My Likes</title>
+  <title>My Likes // CyberForum</title>
   <link rel="stylesheet" href="/static/styles/main.css" />
 </head>
 <body>
   <div class="container">
-    <h1>My Likes</h1>
+    <!-- Header -->
+    <header>
+      <div class="logo">CyberForum</div>
+      <div class="auth-buttons">
+        <a href="/myposts" class="login-btn">My Posts</a>
+        <a href="/logout" class="logout-btn">Logout</a>
+      </div>
+    </header>
 
-     <div class="action-bar">
-      <div class="action-buttons">
-        <a href="/home" class="btn">← Back to Home</a>
+    <!-- Page Header -->
+    <div class="newpost-header-section">
+      <h1 class="newpost-page-title">My Likes</h1>
+      <div class="newpost-badge">
+        <span class="badge-icon">❤️</span>
+        <span class="badge-text">Posts You Liked</span>
       </div>
     </div>
 
-     {{range .}}
+    <!-- Action Bar -->
+    <div class="action-bar">
+      <div class="action-buttons">
+        <a href="/home" class="btn-back">← Back to Timeline</a>
+      </div>
+    </div>
+
+    <!-- Liked Posts -->
+    {{range .}}
     <article class="post-card">
       <header class="post-header">
         <div class="post-meta">
@@ -25,11 +43,11 @@
         </div>
       </header>
 
-       <div class="post-content">
+      <div class="post-content">
         {{.PostText}}
       </div>
 
-       <div class="post-actions">
+      <div class="post-actions">
         <form method="POST" action="/like">
           <input type="hidden" name="post_id" value="{{.PostID}}">
           <button type="submit" class="like-btn">👍 {{.LikeCount}}</button>
@@ -40,16 +58,17 @@
         </form>
       </div>
 
-       <div class="comment-section">
+      <!-- Comment Section -->
+      <div class="comment-section">
         <form method="POST" action="/comment" class="comment-form">
           <input type="hidden" name="post_id" value="{{.PostID}}">
           <div class="form-group">
-            <textarea name="comment_text" placeholder="Write a comment..." required></textarea>
+            <textarea name="comment_text" class="form-textarea" placeholder="Write a comment..." required></textarea>
           </div>
-          <button type="submit" class="comment-btn">Reply</button>
+          <button type="submit" class="comment-btn">💬 Reply</button>
         </form>
 
-         <div class="comment-list">
+        <div class="comment-list">
           {{if .Comments}}
             {{range .Comments}}
               <div class="comment-item">
@@ -68,15 +87,25 @@
     </article>
     {{end}}
 
-     {{if not .}}
+    <!-- Empty State -->
+    {{if not .}}
     <div class="empty-state">
-		      <p>You haven't liked any posts yet.</p>
+      <p>You haven't liked any posts yet.</p>
     </div>
     {{end}}
 
-     <footer class="footer-text">
-      <p>Your liked posts</p>
+    <!-- Footer -->
+    <footer class="footer-text">
+      <p>Your liked posts are saved here.</p>
+      <div class="footer-meta">
+        <span class="footer-note">All posts are encrypted and monitored for security compliance</span>
+      </div>
     </footer>
+
+    <!-- Security Badge -->
+    <div class="security-badge">
+      Share Knowledge. Build Community.
+    </div>
   </div>
 </body>
 </html>

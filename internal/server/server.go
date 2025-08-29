@@ -40,8 +40,8 @@ func Server() {
 	// Static files
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./static"))))
 
-	log.Println("Server running at http://localhost:8080")
-	if err := http.ListenAndServe(":8080", mux); err != nil {
+	log.Println("Server running at http://localhost:1001")
+	if err := http.ListenAndServe(":1001", mux); err != nil {
 		log.Fatal("Server failed:", err)
 	}
 }

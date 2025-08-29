@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register // Create Access</title>
+    <title>CyberForum</title>
     <link rel="stylesheet" href="/static/styles/main.css" />
 </head>
 <body>
@@ -13,181 +13,88 @@
             <div class="logo">CyberForum</div>
             <div class="auth-buttons">
                 <a href="/login" class="login-btn">Login</a>
-                <a href="/home" class="cta-secondary">Continue as Guest</a>
+                <a href="/signup" class="signup-btn">Create Account</a>
             </div>
         </header>
 
         <!-- Main Content -->
-        <div class="register-content">
-            <div class="register-form-container">
-                <div class="register-header">
-                    <div class="register-badge">
-                        Account Creation Portal
-                    </div>
-                    
-                    <h1 class="register-title">Create Your Account</h1>
-                    
-                    <p class="register-subtitle">
-                        Join the elite cybersecurity community. Your secure access to critical threat intelligence starts here.
-                    </p>
+        <div class="main-content">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="hero-badge">
+                    Enterprise-Grade Security Platform
                 </div>
-
-                <!-- Error Message -->
-                {{if .Error}}
-                <div class="error-message">
-                    <div class="error-icon">⚠️</div>
-                    <span>{{.Error}}</span>
+                
+                <h1>Secure. Connect. Evolve.</h1>
+                
+                <p class="hero-subtitle">
+                    Join the most trusted cybersecurity community where elite professionals share intelligence, collaborate on threats, and advance their careers in a fortress-grade secure environment.
+                </p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span class="stat-number">50K+</span>
+                        <span class="stat-label">Security Experts</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">99.9%</span>
+                        <span class="stat-label">Uptime SLA</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number">SOC2</span>
+                        <span class="stat-label">Compliant</span>
+                    </div>
                 </div>
-                {{end}}
-
-                <!-- Register Form -->
-                <form class="register-form" method="POST" action="/register">
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="firstname" class="form-label">First Name</label>
-                            <input 
-                                type="text" 
-                                id="firstname" 
-                                name="firstname" 
-                                class="form-input" 
-                                placeholder="Enter your first name"
-                                required
-                            />
-                        </div>
-
-                        <div class="form-group">
-                            <label for="lastname" class="form-label">Last Name</label>
-                            <input 
-                                type="text" 
-                                id="lastname" 
-                                name="lastname" 
-                                class="form-input" 
-                                placeholder="Enter your last name"
-                                required
-                            />
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="username" class="form-label">Username</label>
-                        <input 
-                            type="text" 
-                            id="username" 
-                            name="username" 
-                            class="form-input" 
-                            placeholder="Choose a unique username"
-                            required
-                        />
-                    </div>
-
-                    <div class="form-group">
-                        <label for="email" class="form-label">Email Address</label>
-                        <input 
-                            type="email" 
-                            id="email" 
-                            name="email" 
-                            class="form-input" 
-                            placeholder="Enter your email address"
-                            required
-                        />
-                    </div>
-
-                    <div class="form-row">
-                        <div class="form-group">
-                            <label for="password" class="form-label">Password</label>
-                            <input 
-                                type="password" 
-                                id="password" 
-                                name="password" 
-                                class="form-input" 
-                                placeholder="Create a strong password"
-                                required
-                            />
-                        </div>
-
-                        <div class="form-group">
-                            <label for="confirm" class="form-label">Confirm Password</label>
-                            <input 
-                                type="password" 
-                                id="confirm" 
-                                name="confirm" 
-                                class="form-input" 
-                                placeholder="Confirm your password"
-                                required
-                            />
-                        </div>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" class="register-submit-btn">
-                            Initialize Account
-                        </button>
-                        
-                        <div class="register-footer">
-                            <p class="footer-text">Already have an account? <a href="/login" class="alt-link">Login</a></p>
-                        </div>
-                    </div>
-                </form>
+                
+                <div class="cta-group">
+                    <a href="/signup" class="cta-primary">Join CyberForum</a>
+                    <a href="/guest" class="cta-secondary">Continue as a Guest</a>
+                </div>
             </div>
 
-            <!-- Security Benefits Panel -->
-            <div class="security-benefits-panel">
-                <div class="security-benefits-header">Join the Elite Network</div>
+            <!-- Features Panel -->
+            <div class="features-panel">
+                <div class="features-header">What Makes CyberForum Different</div>
                 
-                <div class="benefits-list">
-                    <div class="benefit-item">
-                        <div class="benefit-icon">🎯</div>
-                        <div class="benefit-content">
-                            <h4>Exclusive Threat Intelligence</h4>
-                            <p>Access real-time threat feeds and analysis from top security researchers worldwide.</p>
+                <div class="features-list">
+                    <div class="feature-item">
+                        <div class="feature-icon">🛡️</div>
+                        <div class="feature-content">
+                            <h4>Built-In Security, No Compromises</h4>
+                            <p>Your privacy is protected with cutting-edge, zero-knowledge encryption. Always secure, always private.</p>
                         </div>
                     </div>
                     
-                    <div class="benefit-item">
-                        <div class="benefit-icon">🛡️</div>
-                        <div class="benefit-content">
-                            <h4>Advanced Security Tools</h4>
-                            <p>Leverage cutting-edge cybersecurity tools and frameworks developed by the community.</p>
+                    <div class="feature-item">
+                        <div class="feature-icon">🌐</div>
+                        <div class="feature-content">
+                            <h4>Global Threat Watch</h4>
+                            <p>Get real-time alerts, news, and deep analysis from top security teams around the world.</p>
                         </div>
                     </div>
                     
-                    <div class="benefit-item">
-                        <div class="benefit-icon">🤝</div>
-                        <div class="benefit-content">
-                            <h4>Expert Collaboration</h4>
-                            <p>Connect with verified security professionals and collaborate on critical security challenges.</p>
+                    <div class="feature-item">
+                        <div class="feature-icon">🤝</div>
+                        <div class="feature-content">
+                            <h4>Trusted Minds, Verified Skills</h4>
+                            <p>Join a vetted network of cybersecurity professionals ready to share insights, solve problems, and collaborate.</p>
                         </div>
                     </div>
                     
-                    <div class="benefit-item">
-                        <div class="benefit-icon">📊</div>
-                        <div class="benefit-content">
-                            <h4>Career Development</h4>
-                            <p>Advance your cybersecurity career with exclusive job opportunities and skill assessments.</p>
+                    <div class="feature-item">
+                        <div class="feature-icon">⚡</div>
+                        <div class="feature-content">
+                            <h4>Fast, Secure Collaboration</h4>
+                            <p>Chat, share, and work together in real time — all encrypted, all in one place.</p>
                         </div>
-                    </div>
-                </div>
-                
-                <div class="trust-indicators">
-                    <div class="trust-stat">
-                        <span class="trust-number">50K+</span>
-                        <span class="trust-label">Active Members</span>
-                    </div>
-                    <div class="trust-stat">
-                        <span class="trust-number">500+</span>
-                        <span class="trust-label">Fortune 500 Companies</span>
-                    </div>
-                    <div class="trust-stat">
-                        <span class="trust-number">24/7</span>
-                        <span class="trust-label">Global Coverage</span>
                     </div>
                 </div>
             </div>
         </div>
 
-        <!-- Trust Badge -->
+        <!-- Security Badge -->
         <div class="security-badge">
-          Secured. Verified. Trusted.
+          Compliant. Certified. Trusted.
         </div>
     </div>
 </body>

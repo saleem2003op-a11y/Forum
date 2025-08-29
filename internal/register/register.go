@@ -45,24 +45,24 @@ func Register(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-		namePattern := regexp.MustCompile(`^[A-Za-z]+$`)
+	namePattern := regexp.MustCompile(`^[A-Za-z]{2,40}$`)
 		if !namePattern.MatchString(firstName) || !namePattern.MatchString(lastName) {
-			tmpl.Execute(w, RegisterPageData{Error: "First and last name must contain only letters"})
+			tmpl.Execute(w, RegisterPageData{Error: "First and last name must be 2–40 letters (A–Z only)"})
 			return
 		}
 
-		if len(username) < 3 {
-			tmpl.Execute(w, RegisterPageData{Error: "Username must be at least 3 characters"})
+	if len(username) < 3 || len(username) > 20 {
+			tmpl.Execute(w, RegisterPageData{Error: "Username must be 3–20 characters"})
 			return
 		}
-
-		usernamePattern := regexp.MustCompile(`^[a-zA-Z0-9_-]+$`)
+	usernamePattern := regexp.MustCompile(`^[A-Za-z0-9](?:[A-Za-z0-9_-]{1,18}[A-Za-z0-9])?$`)
 		if !usernamePattern.MatchString(username) {
-			tmpl.Execute(w, RegisterPageData{Error: "Username can only contain A–Z, a–z, 0–9, - and _"})
+			tmpl.Execute(w, RegisterPageData{Error: "Username can use A–Z, a–z, 0–9, _ or -, no spaces, and cannot start/end with _ or -"})
 			return
 		}
 
-		emailPattern := regexp.MustCompile(`^[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}$`)
+		emailPattern := regexp.MustCompile(`^[a-zA-Z0-9](?:[a-zA-Z0-9._%+\-]{0,63}[a-zA-Z0-9])?@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z]{2,})+$`)
+
 		if !emailPattern.MatchString(email) {
 			tmpl.Execute(w, RegisterPageData{Error: "Invalid email format (e.g. example@domain.com)"})
 			return

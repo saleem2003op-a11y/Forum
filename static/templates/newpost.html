@@ -16,10 +16,16 @@
                 <a href="/logout" class="logout-btn">Logout</a>
             </div>
         </header>
-
+              
         <!-- New Post Content -->
         <div class="newpost-page">
             <!-- Post Header -->
+              {{if .Error}}
+                <div class="error-message">
+                    <div class="error-icon">⚠️</div>
+                    <span>{{.Error}}</span>
+                </div>
+                {{end}}
             <div class="newpost-header-section">
                 <h1 class="newpost-page-title">Create New Post</h1>
                 <div class="newpost-badge">
@@ -71,7 +77,7 @@
                             <summary class="dropdown-label">Select categories</summary>
                             <div class="dropdown-content">
                               <label class="checkbox-label">
-                                <input type="checkbox" name="categories" value="all" checked>
+                                <input type="checkbox" name="categories" value="general" checked>
                                 <span class="checkbox-text">All Categories</span>
                               </label>
                               <label class="checkbox-label">

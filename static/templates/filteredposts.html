@@ -10,7 +10,7 @@
   <div class="container">
     <!-- Header -->
     <header>
-      <div class="logo">CyberForum</div>
+      <a href="/" class="logo">CyberForum</a>
       <div class="auth-buttons">
         {{if .IsGuest}}
           <a href="/login" class="btn-login">🔑 Login</a>
@@ -48,51 +48,52 @@
             <summary class="dropdown-label">Select categories</summary>
             <div class="dropdown-content">
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="general" checked>
+                <input type="checkbox" name="categories" value="all" checked>
                 <span class="checkbox-text">All Categories</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="tech">
-                <span class="checkbox-text">Technology</span>
+                <input type="checkbox" name="categories" value="network-security">
+                <span class="checkbox-text">Network Security</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="news">
-                <span class="checkbox-text">News</span>
+                <input type="checkbox" name="categories" value="application-security">
+                <span class="checkbox-text">Application Security</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="discussion">
-                <span class="checkbox-text">Discussion</span>
+                <input type="checkbox" name="categories" value="penetration-testing">
+                <span class="checkbox-text">Penetration Testing</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="programming">
-                <span class="checkbox-text">Programming</span>
+                <input type="checkbox" name="categories" value="malware-analysis">
+                <span class="checkbox-text">Malware Analysis</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="gaming">
-                <span class="checkbox-text">Gaming</span>
+                <input type="checkbox" name="categories" value="cryptography">
+                <span class="checkbox-text">Cryptography</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="science">
-                <span class="checkbox-text">Science</span>
+                <input type="checkbox" name="categories" value="incident-response">
+                <span class="checkbox-text">Incident Response</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="art">
-                <span class="checkbox-text">Art</span>
+                <input type="checkbox" name="categories" value="forensics">
+                <span class="checkbox-text">Digital Forensics</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="music">
-                <span class="checkbox-text">Music</span>
+                <input type="checkbox" name="categories" value="threat-intel">
+                <span class="checkbox-text">Threat Intelligence</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="sports">
-                <span class="checkbox-text">Sports</span>
+                <input type="checkbox" name="categories" value="compliance">
+                <span class="checkbox-text">Compliance & Standards</span>
               </label>
               <label class="checkbox-label">
-                <input type="checkbox" name="categories" value="education">
-                <span class="checkbox-text">Education</span>
+                <input type="checkbox" name="categories" value="career">
+                <span class="checkbox-text">Careers & Certifications</span>
               </label>
             </div>
           </details>
+          
 
           <select name="sortby" id="sortby" class="sort-select">
             <option value="newest">Newest</option>

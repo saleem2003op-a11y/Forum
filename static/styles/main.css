@@ -1314,7 +1314,10 @@ header::before {
     background-clip: text;
     position: relative;
     letter-spacing: -0.02em;
+    text-decoration: none;  /* remove underline */
+    color: inherit;         /* prevent blue link color */
 }
+
 
 .logo::after {
     content: '';

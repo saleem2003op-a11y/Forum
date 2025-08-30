@@ -18,12 +18,18 @@ type Post struct {
 	LikeCount    int
 	DislikeCount int
 }
+
+
 type ProfileData struct {
-	Username  string
-	Email     string
-	FirstName string
-	LastName  string
+    Username     string
+    Email        string
+    FirstName    string
+    LastName     string
+    MyPosts      int
+    MyLikesGiven int
+    MyComments   int
 }
+
 
 type HomePageData struct {
 	Posts   []Post

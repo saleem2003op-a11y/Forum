@@ -1,7 +1,9 @@
 package server
 
 import (
-		"forum/internal/verify"
+	"log"
+	"net/http"
+
 	"forum/internal/comment"
 	"forum/internal/filter"
 	"forum/internal/home"
@@ -10,20 +12,16 @@ import (
 	"forum/internal/post"
 	"forum/internal/register"
 	"forum/internal/security"
-	_ "forum/internal/utils"
-	"log"
-	"net/http"
+	"forum/internal/verify"
 )
 
 func Server() {
 	mux := http.NewServeMux()
 
-	// Routes
+	// routes...
 	mux.HandleFunc("/", landing.Landing)
-
 	mux.Handle("/login", security.RateLimit(http.HandlerFunc(login.Login)))
 	mux.HandleFunc("/logout", login.Logout)
-
 	mux.HandleFunc("/register", register.Register)
 	mux.HandleFunc("/home", home.MainPage)
 	mux.HandleFunc("/post", post.CreatePost)
@@ -37,11 +35,14 @@ func Server() {
 	mux.HandleFunc("/verify/submit", verify.Submit)
 	mux.HandleFunc("/verify/cancel", verify.Cancel)
 	mux.HandleFunc("/mylikes", post.MyLikes)
-	// Static files
+
+	// static
 	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./static"))))
 
-	log.Println("Server running at http://localhost:1001")
-	if err := http.ListenAndServe(":1001", mux); err != nil {
-		log.Fatal("Server failed:", err)
-	}
+
+
+	log.Println("Server running at https://localhost:1001")
+log.Fatal(http.ListenAndServeTLS(":1001",
+    "localhost.pem", "localhost-key.pem", mux))
+
 }

@@ -6,6 +6,7 @@ import (
 
 	"forum/internal/comment"
 	"forum/internal/filter"
+	"forum/internal/handlers"
 	"forum/internal/home"
 	"forum/internal/landing"
 	"forum/internal/login"
@@ -37,7 +38,7 @@ func Server() {
 	mux.HandleFunc("/mylikes", post.MyLikes)
 
 	// static
-	mux.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("./static"))))
+	mux.Handle("/static/", handlers.AccessHandle(http.StripPrefix("/static/", http.FileServer(http.Dir("static")))))
 
 
 

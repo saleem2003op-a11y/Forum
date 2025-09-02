@@ -139,6 +139,16 @@ CREATE TABLE IF NOT EXISTS sessions (
 	Expires_At DATETIME,
 	FOREIGN KEY (User_ID) REFERENCES users(User_ID)
 );
+CREATE TABLE IF NOT EXISTS comment_likes (
+  Comment_Like_ID INTEGER PRIMARY KEY AUTOINCREMENT,
+  Comment_Like BOOLEAN NOT NULL,              
+  User_ID INTEGER NOT NULL,
+  Comment_ID INTEGER NOT NULL,
+  Created_At DATETIME DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE(User_ID, Comment_ID),
+  FOREIGN KEY (User_ID) REFERENCES users(User_ID) ON DELETE CASCADE,
+  FOREIGN KEY (Comment_ID) REFERENCES comments(Comment_ID) ON DELETE CASCADE
+);
 `
 	_, err := DB.Exec(schema)
 	if err != nil {

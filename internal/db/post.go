@@ -95,3 +95,49 @@ func CountDislikes(postID int) (int, error) {
     return count, err
 }
 
+// Comemnet Likes
+
+func AddCommentLike(userID, commentID int, like bool) error {
+	var existingID int
+	var existingLike bool
+
+	err := DB.QueryRow(`
+		SELECT Comment_Like_ID, Comment_Like
+		FROM comment_likes
+		WHERE User_ID = ? AND Comment_ID = ?
+	`, userID, commentID).Scan(&existingID, &existingLike)
+
+	if err == nil {
+		if existingLike == like {
+			_, err := DB.Exec(`DELETE FROM comment_likes WHERE Comment_Like_ID = ?`, existingID)
+			return err
+		}
+		_, err := DB.Exec(`UPDATE comment_likes SET Comment_Like = ? WHERE Comment_Like_ID = ?`, like, existingID)
+		return err
+	}
+
+	_, err = DB.Exec(`
+		INSERT INTO comment_likes (Comment_Like, User_ID, Comment_ID)
+		VALUES (?, ?, ?)
+	`, like, userID, commentID)
+	return err
+}
+
+func CountCommentLikes(commentID int) (int, error) {
+	var n int
+	err := DB.QueryRow(`
+		SELECT COUNT(*) FROM comment_likes
+		WHERE Comment_ID = ? AND Comment_Like = 1
+	`, commentID).Scan(&n)
+	return n, err
+}
+
+func CountCommentDislikes(commentID int) (int, error) {
+	var n int
+	err := DB.QueryRow(`
+		SELECT COUNT(*) FROM comment_likes
+		WHERE Comment_ID = ? AND Comment_Like = 0
+	`, commentID).Scan(&n)
+	return n, err
+}
+

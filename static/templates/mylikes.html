@@ -1,111 +1,135 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>My Likes // CyberForum</title>
-  <link rel="stylesheet" href="/static/styles/main.css" />
-</head>
-<body>
-  <div class="container">
-    <!-- Header -->
-    <header>
-      <a href="/" class="logo">CyberForum</a>
-      <div class="auth-buttons">
-        <a href="/myposts" class="login-btn">My Posts</a>
-        <a href="/logout" class="logout-btn">Logout</a>
-      </div>
-    </header>
-
-    <!-- Page Header -->
-    <div class="newpost-header-section">
-      <h1 class="newpost-page-title">My Likes</h1>
-      <div class="newpost-badge">
-        <span class="badge-icon">❤️</span>
-        <span class="badge-text">Posts You Liked</span>
-      </div>
-    </div>
-
-    <!-- Action Bar -->
-    <div class="action-bar">
-      <div class="action-buttons">
-        <a href="/home" class="btn-back">← Back to Timeline</a>
-      </div>
-    </div>
-
-    <!-- Liked Posts -->
-    {{range .}}
-    <article class="post-card">
-      <header class="post-header">
-        <div class="post-meta">
-          <a href="#" class="username">{{.Username}}</a>
-          <span class="timestamp">{{formatTime .CreatedAt}}</span>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Likes // CyberForum</title>
+    <link rel="stylesheet" href="/static/styles/main.css" />
+  </head>
+  <body>
+    <div class="container">
+      <!-- Header -->
+      <header>
+        <a href="/" class="logo">CyberForum</a>
+        <div class="auth-buttons">
+          <a href="/myposts" class="login-btn">My Posts</a>
+          <a href="/logout" class="logout-btn">Logout</a>
         </div>
       </header>
 
-      <div class="post-content">
-        {{.PostText}}
-      </div>
-
-      <div class="post-actions">
-        <form method="POST" action="/like">
-          <input type="hidden" name="post_id" value="{{.PostID}}">
-          <button type="submit" class="like-btn">👍 {{.LikeCount}}</button>
-        </form>
-        <form method="POST" action="/dislike">
-          <input type="hidden" name="post_id" value="{{.PostID}}">
-          <button type="submit" class="like-btn">👎 {{.DislikeCount}}</button>
-        </form>
-      </div>
-
-      <!-- Comment Section -->
-      <div class="comment-section">
-        <form method="POST" action="/comment" class="comment-form">
-          <input type="hidden" name="post_id" value="{{.PostID}}">
-          <div class="form-group">
-            <textarea name="comment_text" class="form-textarea" placeholder="Write a comment..." required></textarea>
-          </div>
-          <button type="submit" class="comment-btn">💬 Reply</button>
-        </form>
-
-        <div class="comment-list">
-          {{if .Comments}}
-            {{range .Comments}}
-              <div class="comment-item">
-                <div class="comment-header">
-                  <div class="comment-author">{{.Username}}</div>
-                  <span class="comment-timestamp">{{formatTime .CreatedAt}}</span>
-                </div>
-                <div class="comment-text">{{.Text}}</div>
-              </div>
-            {{end}}
-          {{else}}
-            <p class="text-muted">No comments yet. Be the first to comment!</p>
-          {{end}}
+      <!-- Page Header -->
+      <div class="newpost-header-section">
+        <h1 class="newpost-page-title">My Likes</h1>
+        <div class="newpost-badge">
+          <span class="badge-icon">❤️</span>
+          <span class="badge-text">Posts You Liked</span>
         </div>
       </div>
-    </article>
-    {{end}}
 
-    <!-- Empty State -->
-    {{if not .}}
-    <div class="empty-state">
-      <p>You haven't liked any posts yet.</p>
-    </div>
-    {{end}}
-
-    <!-- Footer -->
-    <footer class="footer-text">
-      <p>Your liked posts are saved here.</p>
-      <div class="footer-meta">
-        <span class="footer-note">All posts are encrypted and monitored for security compliance</span>
+      <!-- Action Bar -->
+      <div class="action-bar">
+        <div class="action-buttons">
+          <a href="/home" class="btn-back">← Back to Timeline</a>
+        </div>
       </div>
-    </footer>
 
-    <!-- Security Badge -->
-    <div class="security-badge">
-      Share Knowledge. Build Community.
+      <!-- Liked Posts -->
+      {{range .}}
+      <article class="post-card">
+        <header class="post-header">
+          <div class="post-meta">
+            <a href="#" class="username">{{.Username}}</a>
+            <span class="timestamp">{{formatTime .CreatedAt}}</span>
+          </div>
+        </header>
+
+        <div class="post-content">{{.PostText}}</div>
+
+        <div class="post-actions">
+          <form method="POST" action="/like">
+            <input type="hidden" name="post_id" value="{{.PostID}}" />
+            <button type="submit" class="like-btn">👍 {{.LikeCount}}</button>
+          </form>
+          <form method="POST" action="/dislike">
+            <input type="hidden" name="post_id" value="{{.PostID}}" />
+            <button type="submit" class="like-btn">👎 {{.DislikeCount}}</button>
+          </form>
+        </div>
+
+        <!-- Comment Section -->
+        <!-- Display existing comments -->
+        <div class="comment-list">
+          {{if .Comments}} {{range .Comments}}
+          <div class="comment-item">
+            <div class="comment-meta">
+              <div class="comment-avatar">{{slice .Username 0 1}}</div>
+              <div class="comment-author">{{.Username}}</div>
+            </div>
+
+            <div class="comment-text">{{.Text}}</div>
+
+            <div class="post-actions">
+              <div class="engagement-actions">
+                <form method="POST" action="/comment/like" class="action-form">
+                  <input
+                    type="hidden"
+                    name="comment_id"
+                    value="{{.CommentID}}"
+                  />
+                  <button type="submit" class="like-btn">
+                    <span class="action-icon">👍</span>
+                    <span class="action-count">{{.LikeCount}}</span>
+                  </button>
+                </form>
+                <form
+                  method="POST"
+                  action="/comment/dislike"
+                  class="action-form"
+                >
+                  <input
+                    type="hidden"
+                    name="comment_id"
+                    value="{{.CommentID}}"
+                  />
+                  <button type="submit" class="dislike-btn">
+                    <span class="action-icon">👎</span>
+                    <span class="action-count">{{.DislikeCount}}</span>
+                  </button>
+                </form>
+              </div>
+            </div>
+          </div>
+          {{end}} {{else}}
+          <div class="no-comments">
+            <div class="no-comments-icon">💬</div>
+            <p class="no-comments-text">
+              No comments yet. Be the first to share your thoughts!
+            </p>
+          </div>
+          {{end}}
+        </div>
+      </article>
+      {{end}}
+
+      <!-- Empty State -->
+      {{if not .}}
+      <div class="empty-state">
+        <p>You haven't liked any posts yet.</p>
+      </div>
+      {{end}}
+
+      <!-- Footer -->
+      <footer class="footer-text">
+        <p>Your liked posts are saved here.</p>
+        <div class="footer-meta">
+          <span class="footer-note"
+            >All posts are encrypted and monitored for security compliance</span
+          >
+        </div>
+      </footer>
+
+      <!-- Security Badge -->
+      <div class="security-badge">Share Knowledge. Build Community.</div>
     </div>
-  </div>
-</body>
+  </body>
 </html>

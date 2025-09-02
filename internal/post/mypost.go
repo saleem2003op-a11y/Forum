@@ -18,7 +18,8 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
-const sql = `
+
+	const sql = `
 SELECT
   p.Post_ID,
   u.User_Name,
@@ -72,7 +73,7 @@ ORDER BY p.Created_At DESC;`
 		}
 
 		commentRows, cerr := db.DB.Query(`
-			SELECT u.User_Name, c.Comment_Text, c.Created_At
+			SELECT c.Comment_ID, u.User_Name, c.Comment_Text, c.Created_At
 			FROM comments c
 			JOIN users u ON c.User_ID = u.User_ID
 			WHERE c.Post_ID = ?
@@ -86,10 +87,22 @@ ORDER BY p.Created_At DESC;`
 		var comments []models.Comment
 		for commentRows.Next() {
 			var c models.Comment
-			if err := commentRows.Scan(&c.Username, &c.Text, &c.CreatedAt); err != nil {
+			if err := commentRows.Scan(&c.CommentID, &c.Username, &c.Text, &c.CreatedAt); err != nil {
 				log.Println("Error scanning comment:", err)
 				continue
 			}
+
+			if n, err := db.CountCommentLikes(c.CommentID); err == nil {
+				c.LikeCount = n
+			} else {
+				log.Println("CountCommentLikes error:", err)
+			}
+			if n, err := db.CountCommentDislikes(c.CommentID); err == nil {
+				c.DislikeCount = n
+			} else {
+				log.Println("CountCommentDislikes error:", err)
+			}
+
 			comments = append(comments, c)
 		}
 		commentRows.Close()

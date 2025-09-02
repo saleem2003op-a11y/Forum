@@ -3,9 +3,12 @@ package models
 import "time"
 
 type Comment struct {
+	CommentID   int
 	Username  string
 	Text      string
 	CreatedAt time.Time
+	LikeCount   int
+    DislikeCount int
 }
 
 type Post struct {

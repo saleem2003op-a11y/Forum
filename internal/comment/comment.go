@@ -4,6 +4,7 @@ import (
 	"forum/internal/db"
 	"log"
 	"net/http"
+	"strconv"
 )
 
 // CreateComment handles adding a new comment to a post
@@ -37,5 +38,61 @@ func CreateComment(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// Redirect back to home after posting comment
+	http.Redirect(w, r, "/home", http.StatusSeeOther)
+}
+
+func Like(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	userID, err := db.GetUserID(r)
+	if err != nil || userID <= 0 {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	cidStr := r.FormValue("comment_id")
+	cid, err := strconv.Atoi(cidStr)
+	if err != nil || cid <= 0 {
+		http.Error(w, "Bad request", http.StatusBadRequest)
+		return
+	}
+
+	if err := db.AddCommentLike(userID, cid, true); err != nil {
+		log.Println("AddCommentLike error:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+
+	http.Redirect(w, r, "/home", http.StatusSeeOther)
+}
+
+func DisLike(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	userID, err := db.GetUserID(r)
+	if err != nil || userID <= 0 {
+		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		return
+	}
+
+	cidStr := r.FormValue("comment_id")
+	cid, err := strconv.Atoi(cidStr)
+	if err != nil || cid <= 0 {
+		http.Error(w, "Bad request", http.StatusBadRequest)
+		return
+	}
+
+	if err := db.AddCommentLike(userID, cid, false); err != nil {
+		log.Println("AddCommentDislike error:", err)
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+
 	http.Redirect(w, r, "/home", http.StatusSeeOther)
 }

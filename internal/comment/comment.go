@@ -55,6 +55,13 @@ func Like(w http.ResponseWriter, r *http.Request) {
 
 	cidStr := r.FormValue("comment_id")
 	cid, err := strconv.Atoi(cidStr)
+
+	    var exists int
+    if err := db.DB.QueryRow(`SELECT 1 FROM comments WHERE Comment_ID = ?`, cid).Scan(&exists); err != nil {
+        // Not found or real error
+        http.Error(w, "Invalid comment_id", http.StatusBadRequest)
+        return
+    }
 	if err != nil || cid <= 0 {
 		http.Error(w, "Bad request", http.StatusBadRequest)
 		return
@@ -87,6 +94,14 @@ func DisLike(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Bad request", http.StatusBadRequest)
 		return
 	}
+
+	    var exists int
+    if err := db.DB.QueryRow(`SELECT 0 FROM comments WHERE Comment_ID = ?`, cid).Scan(&exists); err != nil {
+        // Not found or real error
+        http.Error(w, "Invalid comment_id", http.StatusBadRequest)
+        return
+    }
+
 
 	if err := db.AddCommentLike(userID, cid, false); err != nil {
 		log.Println("AddCommentDislike error:", err)

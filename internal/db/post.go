@@ -5,12 +5,22 @@ import (
 	"fmt"
 	"log"
 )
-
+// func ensurePostExists(postID int) error {
+// 	var one int
+// 	err := DB.QueryRow(`SELECT 1 FROM posts WHERE Post_ID = ?`, postID).Scan(&one)
+// if err != nil {
+// 		log.Println("username check error:", err)
+// 		return errors.New("database error")
+// 	}
+// 	return err
+// }
 func AddLike(userID, postID int) error {
 	var like bool
 	var likeID int
+	
 	err := DB.QueryRow("SELECT Post_Like, Post_Like_ID FROM post_likes WHERE User_ID = ? AND Post_ID = ?",
 		userID, postID).Scan(&like, &likeID)
+	
 
 	if likeID == 0 {
 		_, err := DB.Exec("INSERT INTO post_likes (Post_Like, User_ID, Post_ID) VALUES (?, ?, ?)",

@@ -4,12 +4,12 @@ package register
 import (
 	"forum/internal/auth"
 	"forum/internal/db"
+	"forum/internal/pending"
 	"html/template"
 	"log"
 	"net/http"
 	"net/url"
 	"regexp"
-	"forum/internal/pending"
 )
 
 type RegisterPageData struct {
@@ -45,17 +45,17 @@ func Register(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-	namePattern := regexp.MustCompile(`^[A-Za-z]{2,40}$`)
+		namePattern := regexp.MustCompile(`^[A-Za-z]{2,40}$`)
 		if !namePattern.MatchString(firstName) || !namePattern.MatchString(lastName) {
 			tmpl.Execute(w, RegisterPageData{Error: "First and last name must be 2–40 letters (A–Z only)"})
 			return
 		}
 
-	if len(username) < 3 || len(username) > 20 {
+		if len(username) < 3 || len(username) > 20 {
 			tmpl.Execute(w, RegisterPageData{Error: "Username must be 3–20 characters"})
 			return
 		}
-	usernamePattern := regexp.MustCompile(`^[A-Za-z0-9](?:[A-Za-z0-9_-]{1,18}[A-Za-z0-9])?$`)
+		usernamePattern := regexp.MustCompile(`^[A-Za-z0-9](?:[A-Za-z0-9_-]{1,18}[A-Za-z0-9])?$`)
 		if !usernamePattern.MatchString(username) {
 			tmpl.Execute(w, RegisterPageData{Error: "Username can use A–Z, a–z, 0–9, _ or -, no spaces, and cannot start/end with _ or -"})
 			return
@@ -76,7 +76,7 @@ func Register(w http.ResponseWriter, r *http.Request) {
 		hasDigit := regexp.MustCompile(`\d`).MatchString(password)
 		hasSymbol := regexp.MustCompile(`[^A-Za-z\d\s]`).MatchString(password)
 		hasSpace := regexp.MustCompile(`\s`).MatchString(password)
-		
+
 		if !hasLetter {
 			tmpl.Execute(w, RegisterPageData{Error: "Password must contain at least one letter"})
 			return
@@ -99,31 +99,28 @@ func Register(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 
-	
+		otp := auth.Generate6()
+		log.Printf("Generated OTP for %s: %s", email, otp)
 
-otp := auth.Generate6()
-log.Printf("Generated OTP for %s: %s", email, otp)
+		if err := auth.SendOTP(email, otp); err != nil {
+			tmpl.Execute(w, RegisterPageData{Error: "Could not send verification email"})
+			return
+		}
 
-if err := auth.SendOTP(email, otp); err != nil {
-    tmpl.Execute(w, RegisterPageData{Error: "Could not send verification email"})
-    return
-}
+		// Save in memory instead of DB
+		pending.Put(&pending.User{
+			FirstName: firstName,
+			LastName:  lastName,
+			Username:  username,
+			Email:     email,
+			Password:  password,
+			OTP:       otp,
+		})
 
-// Save in memory instead of DB
-pending.Put(&pending.User{
-    FirstName: firstName,
-    LastName:  lastName,
-    Username:  username,
-    Email:     email,
-    Password:  password,
-    OTP:       otp,
-})
+		log.Printf("✅ OTP sent successfully to %s", email)
 
-
-log.Printf("✅ OTP sent successfully to %s", email)
-
-// 5. Redirect to verify page
-http.Redirect(w, r, "/verify?email="+url.QueryEscape(email), http.StatusSeeOther)
+		// 5. Redirect to verify page
+		http.Redirect(w, r, "/verify?email="+url.QueryEscape(email), http.StatusSeeOther)
 		return
 	}
 }

@@ -1,319 +1,344 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CyberForum // Timeline</title>
     <link rel="stylesheet" href="/static/styles/main.css" />
-  </head>
-  <body>
+</head>
+<body>
     <div class="container">
-      <!-- Header -->
-      <header>
-        <a href="/" class="logo">CyberForum</a>
-        <div class="auth-buttons">
-          {{if .IsGuest}}
-          <a href="/login" class="btn-login">🔑 Login</a>
-          {{else}}
-          <a href="/profile" class="btn-profile">👤 Profile</a>
-          <a href="/myposts" class="btn-my-posts">My Posts</a>
-          <a href="/mylikes" class="btn-my-posts">My Likes</a>
-          <a href="/logout" class="logout-btn">Logout</a>
-          {{end}}
-        </div>
-      </header>
-
-      <!-- Home Page -->
-      <main class="home-page">
-        <!-- Page Header -->
-        <section class="home-header-section">
-          <h1 class="home-page-title">Timeline</h1>
-        </section>
-
-        <!-- Action Bar -->
-        <div class="action-bar">
-          <div class="action-buttons">
-            {{if .IsGuest}}
-            <a href="/login" class="btn-login">Sign in to post</a>
-            {{else}}
-            <a href="/post" class="btn-new-post">➕ New Post</a>
-            {{end}}
-          </div>
-        </div>
-
-        <!-- Filter & Sort -->
-        <div class="filter-sort">
-          <form method="GET" action="/filtered-posts" class="filter-form">
-            <details class="dropdown">
-              <summary class="dropdown-label">Select categories</summary>
-              <div class="dropdown-content">
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value="all"
-                    checked
-                  />
-                  <span class="checkbox-text">All Categories</span>
-                </label>
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value="network-security"
-                  />
-                  <span class="checkbox-text">Network Security</span>
-                </label>
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value="application-security"
-                  />
-                  <span class="checkbox-text">Application Security</span>
-                </label>
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value="penetration-testing"
-                  />
-                  <span class="checkbox-text">Penetration Testing</span>
-                </label>
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value="malware-analysis"
-                  />
-                  <span class="checkbox-text">Malware Analysis</span>
-                </label>
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value="cryptography"
-                  />
-                  <span class="checkbox-text">Cryptography</span>
-                </label>
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value="incident-response"
-                  />
-                  <span class="checkbox-text">Incident Response</span>
-                </label>
-                <label class="checkbox-label">
-                  <input type="checkbox" name="categories" value="forensics" />
-                  <span class="checkbox-text">Digital Forensics</span>
-                </label>
-                <label class="checkbox-label">
-                  <input
-                    type="checkbox"
-                    name="categories"
-                    value="threat-intel"
-                  />
-                  <span class="checkbox-text">Threat Intelligence</span>
-                </label>
-                <label class="checkbox-label">
-                  <input type="checkbox" name="categories" value="compliance" />
-                  <span class="checkbox-text">Compliance & Standards</span>
-                </label>
-                <label class="checkbox-label">
-                  <input type="checkbox" name="categories" value="career" />
-                  <span class="checkbox-text">Careers & Certifications</span>
-                </label>
-              </div>
-            </details>
-
-            <select name="sortby" id="sortby" class="sort-select">
-              <option value="newest">Newest</option>
-              <option value="oldest">Oldest</option>
-              <option value="most_liked">Most Liked</option>
-              <option value="least_liked">Least Liked</option>
-              <option value="most_disliked">Most Disliked</option>
-              <option value="least_disliked">Least Disliked</option>
-            </select>
-
-            <button type="submit" class="btn-apply">Apply</button>
-          </form>
-        </div>
-        <br /><br />
-        <!-- Posts Feed -->
-        <section class="posts-feed">
-          {{range .Posts}}
-          <article class="post-card">
-            <header class="post-header">
-              <div class="post-meta">
-                <a href="#" class="username">{{.Username}}</a>
-                <div class="post-timestamp">
-                  <span class="timestamp">{{formatTime .CreatedAt}}</span>
-                </div>
-              </div>
-
-              {{if .Categories}}
-              <div class="post-category">
-                {{range .Categories}}
-                <span class="category-tag">{{.}}</span>
+        <!-- Header -->
+        <header>
+            <a href="/" class="logo">CyberForum</a>
+            <div class="auth-buttons">
+                {{if .IsGuest}}
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/register" class="signup-btn">Create Account</a>
+                {{else}}
+                <a href="/profile" class="login-btn">Profile</a>
+                <a href="/post" class="btn-new-post">New Post</a>
+                <a href="/myposts" class="btn-my-posts">My Posts</a>
+                <a href="/mylikes" class="btn-my-posts">My Likes</a>
+                <a href="/logout" class="logout-btn">Logout</a>
                 {{end}}
-              </div>
-              {{end}}
-            </header>
-
-            <div class="post-content">{{.PostText}}</div>
-
-            <div class="post-actions">
-              {{if $.IsGuest}}
-              <div class="engagement-count">
-                <span class="count-icon">👍</span>
-                <span class="count-number">{{.LikeCount}}</span>
-                <span class="count-icon">👎</span>
-                <span class="count-number">{{.DislikeCount}}</span>
-              </div>
-              {{else}}
-              <div class="engagement-actions">
-                <form method="POST" action="/like" class="action-form">
-                  <input type="hidden" name="post_id" value="{{.PostID}}" />
-                  <button type="submit" class="like-btn">
-                    <span class="action-icon">👍</span>
-                    <span class="action-count">{{.LikeCount}}</span>
-                  </button>
-                </form>
-                <form method="POST" action="/dislike" class="action-form">
-                  <input type="hidden" name="post_id" value="{{.PostID}}" />
-                  <button type="submit" class="dislike-btn">
-                    <span class="action-icon">👎</span>
-                    <span class="action-count">{{.DislikeCount}}</span>
-                  </button>
-                </form>
-              </div>
-              {{end}}
             </div>
+        </header>
 
-            <!-- Comments -->
-            <div class="comment-section">
-              {{if $.IsGuest}}
-              <div class="guest-comment-notice">
-                <div class="notice-icon">🔒</div>
-                <div class="notice-content">
-                  <p class="notice-title">Login to leave a comment</p>
-                  <p class="notice-subtitle">
-                    Create an account to join the discussion.
-                  </p>
+        <!-- Home Content -->
+        <main class="home-page">
+            <!-- Enhanced Page Header -->
+            <section class="home-header-section">
+                <div class="timeline-badge">
                 </div>
-              </div>
-              {{else}}
-              <form method="POST" action="/comment" class="comment-form">
-                <input type="hidden" name="post_id" value="{{.PostID}}" />
-                <div class="comment-input-group">
-                  <textarea
-                    name="comment_text"
-                    class="comment-textarea"
-                    placeholder="Write a comment..."
-                    required
-                  ></textarea>
-                  <button type="submit" class="comment-btn">Reply</button>
-                </div>
-              </form>
-              {{end}}
+                <h1 class="home-page-title">Timeline</h1>
+            </section>
 
-              <div class="comment-list">
-                {{if .Comments}} {{range .Comments}}
-                <div class="comment-item">
-                  <div class="comment-meta">
-                    <div class="comment-avatar">💬</div>
-                    <div class="comment-info">
-                      <div class="comment-author">{{.Username}}</div>
-                      <span class="comment-timestamp"
-                        >{{formatTime .CreatedAt}}</span
-                      >
+                <!-- Action Bar -->
+                <div class="action-bar">
+                    <div class="action-buttons">
+                        {{if .IsGuest}}
+                        <a href="/login" class="btn-login">
+                            <span class="btn-icon">🔑</span>
+                            <span class="btn-text">Sign in to post</span>
+                        </a>
+                        {{else}}
+                        {{end}}
                     </div>
-                  </div>
-                  <div class="comment-text">{{.Text}}</div>
-
-                  <div class="comment-actions">
-                    {{if $.IsGuest}}
-                    <span class="count-icon">👍</span>
-                    <span class="count-number">{{.LikeCount}}</span>
-                    <span class="count-icon">👎</span>
-                    <span class="count-number">{{.DislikeCount}}</span>
-                    {{else}}
-                    <form
-                      method="POST"
-                      action="/comment/like"
-                      class="action-form"
-                    >
-                      <input
-                        type="hidden"
-                        name="comment_id"
-                        value="{{.CommentID}}"
-                      />
-                      <button type="submit" class="like-btn">
-                        👍 <span class="count-number">{{.LikeCount}}</span>
-                      </button>
-                    </form>
-                    <form
-                      method="POST"
-                      action="/comment/dislike"
-                      class="action-form"
-                    >
-                      <input
-                        type="hidden"
-                        name="comment_id"
-                        value="{{.CommentID}}"
-                      />
-                      <button type="submit" class="dislike-btn">
-                        👎 <span class="count-number">{{.DislikeCount}}</span>
-                      </button>
-                    </form>
-                    {{end}}
-                  </div>
                 </div>
-                {{end}} {{else}}
-                <div class="no-comments">
-                  <div class="no-comments-icon">🗒️</div>
-                  <p class="no-comments-text">
-                    No comments yet. Be the first to comment!
-                  </p>
+
+                <!-- Enhanced Filter & Sort -->
+<div class="filter-sort">
+
+  <form method="GET" action="/filtered-posts" class="filter-form">
+    <div class="filter-controls-inline">
+      
+      <!-- Categories Filter -->
+      <div class="filter-group">
+        <label class="filter-label">Categories:</label>
+        <details class="dropdown">
+          <summary class="dropdown-label">
+            <span class="dropdown-text">Select categories</span>
+            <span class="dropdown-arrow">&nbsp;&nbsp;&nbsp;</span>
+          </summary>
+          <div class="dropdown-content">
+            <label class="checkbox-label">
+              <input type="checkbox" name="categories" value="all" checked />
+              <span class="checkbox-text">All Categories</span>
+            </label>
+            <label class="checkbox-label">
+              <input type="checkbox" name="categories" value="network-security" />
+              <span class="checkbox-text">Network Security</span>
+            </label>
+                          <label class="checkbox-label">
+                              <input type="checkbox" name="categories" value="application-security" />
+                              <span class="checkbox-text">Application Security</span>
+                          </label>
+                          <label class="checkbox-label">
+                              <input type="checkbox" name="categories" value="penetration-testing" />
+                              <span class="checkbox-text">Penetration Testing</span>
+                          </label>
+                          <label class="checkbox-label">
+                              <input type="checkbox" name="categories" value="malware-analysis" />
+                              <span class="checkbox-text">Malware Analysis</span>
+                          </label>
+                          <label class="checkbox-label">
+                              <input type="checkbox" name="categories" value="cryptography" />
+                              <span class="checkbox-text">Cryptography</span>
+                          </label>
+                          <label class="checkbox-label">
+                              <input type="checkbox" name="categories" value="incident-response" />
+                              <span class="checkbox-text">Incident Response</span>
+                          </label>
+                          <label class="checkbox-label">
+                              <input type="checkbox" name="categories" value="forensics" />
+                              <span class="checkbox-text">Digital Forensics</span>
+                          </label>
+                          <label class="checkbox-label">
+                              <input type="checkbox" name="categories" value="threat-intel" />
+                              <span class="checkbox-text">Threat Intelligence</span>
+                          </label>
+                          <label class="checkbox-label">
+                              <input type="checkbox" name="categories" value="compliance" />
+                              <span class="checkbox-text">Compliance & Standards</span>
+                          </label>
+                          <label class="checkbox-label">
+                              <input type="checkbox" name="categories" value="career" />
+                              <span class="checkbox-text">Careers & Certifications</span>
+                          </label>
+                      </div>
+                  </details>
+              </div>
+          </div>
+
+          <!-- Sort By -->
+    <div class="filter-group">
+      <label class="filter-label">Sort by:</label>
+      <select name="sortby" id="sortby" class="sort-select">
+        <option value="newest">Newest</option>
+        <option value="oldest">Oldest</option>
+        <option value="most_liked">Most Liked</option>
+        <option value="least_liked">Least Liked</option>
+        <option value="most_disliked">Most Disliked</option>
+        <option value="least_disliked">Least Disliked</option>
+      </select>
+    </div>
+
+    <!-- Submit Button -->
+    <div class="filter-group">
+      <label class="filter-label invisible"> </label> <!-- spacer -->
+      <button type="submit" class="btn-apply">
+        <span class="apply-icon">⚡</span>
+        <span class="apply-text">Apply Filters</span>
+      </button>
+    </div>
+
+  </div>
+</form>
+
+            <!-- Enhanced Posts Feed -->
+            <section class="posts-feed">
+                {{range .Posts}}
+                <article class="post-card">
+                    <!-- Enhanced Post Header -->
+                    <header class="post-header">
+                        <div class="post-meta">
+                            <div class="post-author">
+                                <div class="author-avatar">{{slice .Username 0 1}}</div>
+                                <div class="author-info">
+                                    <a href="#" class="username">{{.Username}}</a>
+                                </div>
+                            </div>
+                            <div class="post-timestamp">
+                                <span class="timestamp">{{formatTime .CreatedAt}}</span>
+                            </div>
+                        </div>
+
+                        {{if .Categories}}
+                        <div class="post-categories">
+                            {{range .Categories}}
+                            <span class="category-tag">{{.}}</span>
+                            {{end}}
+                        </div>
+                        {{end}}
+                    </header>
+
+                    <!-- Enhanced Post Content -->
+                    <div class="post-content">{{.PostText}}</div>
+
+                    <!-- Enhanced Post Actions -->
+                    <div class="post-actions">
+                        <div class="engagement-section">
+                            {{if $.IsGuest}}
+                            <div class="engagement-display">
+                                <div class="engagement-item">
+                                    <span class="engagement-icon">👍</span>
+                                    <span class="engagement-count">{{.LikeCount}}</span>
+                                    <span class="engagement-label">likes</span>
+                                </div>
+                                <div class="engagement-item">
+                                    <span class="engagement-icon">👎</span>
+                                    <span class="engagement-count">{{.DislikeCount}}</span>
+                                    <span class="engagement-label">dislikes</span>
+                                </div>
+                            </div>
+                            <div class="guest-action-notice">
+                                <span class="notice-text">Login to interact with posts</span>
+                            </div>
+                            {{else}}
+                            <div class="engagement-actions">
+                                <form method="POST" action="/like" class="action-form">
+                                    <input type="hidden" name="post_id" value="{{.PostID}}" />
+                                    <button type="submit" class="like-btn">
+                                        <span class="action-icon">👍</span>
+                                        <span class="action-count">{{.LikeCount}}</span>
+                                    </button>
+                                </form>
+                                <form method="POST" action="/dislike" class="action-form">
+                                    <input type="hidden" name="post_id" value="{{.PostID}}" />
+                                    <button type="submit" class="dislike-btn">
+                                        <span class="action-icon">👎</span>
+                                        <span class="action-count">{{.DislikeCount}}</span>
+                                    </button>
+                                </form>
+                            </div>
+                            {{end}}
+                        </div>
+                    </div>
+
+                    <!-- Enhanced Comments Section -->
+                    <div class="comment-section">
+                        <div class="comment-header">
+                            <span class="comment-title">Discussion</span>
+                            <span class="comment-count">({{len .Comments}})</span>
+                        </div>
+
+                        {{if $.IsGuest}}
+                        <div class="guest-comment-notice">
+                            <div class="notice-icon">🔒</div>
+                            <div class="notice-content">
+                                <p class="notice-title">Join the Discussion</p>
+                                <p class="notice-subtitle">Create an account to share your insights and engage with the community</p>
+                            </div>
+                        </div>
+                        {{else}}
+                        <!-- Enhanced Comment Form -->
+                        <form method="POST" action="/comment" class="comment-form">
+                            <input type="hidden" name="post_id" value="{{.PostID}}" />
+                            <div class="comment-input-group">
+                                <div class="comment-input-wrapper">
+                                    <textarea 
+                                        name="comment_text" 
+                                        class="comment-textarea"
+                                        placeholder="Share your professional insights..."
+                                        required
+                                    ></textarea>
+                                </div>
+                                <button type="submit" class="comment-btn">
+                                    <span class="comment-btn-icon">💬</span>
+                                    <span class="comment-btn-text">Reply</span>
+                                </button>
+                            </div>
+                        </form>
+                        {{end}}
+
+                        <!-- Enhanced Comment List -->
+                        <div class="comment-list">
+                            {{if .Comments}}
+                                {{range .Comments}}
+                                <div class="comment-item">
+                                    <div class="comment-meta">
+                                        <div class="comment-avatar">{{slice .Username 0 1}}</div>
+                                        <div class="comment-info">
+                                            <div class="comment-author">{{.Username}}</div>
+                                            <span class="comment-timestamp">{{formatTime .CreatedAt}}</span>
+                                        </div>
+                                    </div>
+                                    <div class="comment-text">{{.Text}}</div>
+                                    
+                                    <!-- Comment Actions -->
+                                    <div class="comment-actions">
+                                        {{if $.IsGuest}}
+                                        <div class="comment-engagement-display">
+                                            <span class="comment-engagement-item">
+                                                <span class="engagement-icon">👍</span>
+                                                <span class="engagement-count">{{.LikeCount}}</span>
+                                            </span>
+                                            <span class="comment-engagement-item">
+                                                <span class="engagement-icon">👎</span>
+                                                <span class="engagement-count">{{.DislikeCount}}</span>
+                                            </span>
+                                        </div>
+                                        {{else}}
+                                        <div class="comment-engagement-actions">
+                                            <form method="POST" action="/comment/like" class="comment-action-form">
+                                                <input type="hidden" name="comment_id" value="{{.CommentID}}" />
+                                                <button type="submit" class="comment-like-btn">
+                                                    <span class="action-icon">👍</span>
+                                                    <span class="action-count">{{.LikeCount}}</span>
+                                                </button>
+                                            </form>
+                                            <form method="POST" action="/comment/dislike" class="comment-action-form">
+                                                <input type="hidden" name="comment_id" value="{{.CommentID}}" />
+                                                <button type="submit" class="comment-dislike-btn">
+                                                    <span class="action-icon">👎</span>
+                                                    <span class="action-count">{{.DislikeCount}}</span>
+                                                </button>
+                                            </form>
+                                        </div>
+                                        {{end}}
+                                    </div>
+                                </div>
+                                {{end}}
+                            {{else}}
+                            <div class="no-comments">
+                                <div class="no-comments-icon">💭</div>
+                                <p class="no-comments-text">No comments yet. Start the conversation!</p>
+                            </div>
+                            {{end}}
+                        </div>
+                    </div>
+                </article>
+                {{end}}
+
+                <!-- Enhanced Empty State -->
+                {{if not .Posts}}
+                <div class="empty-state">
+                    <div class="empty-state-content">
+                        <div class="empty-state-icon">📡</div>
+                        <h3 class="empty-state-title">No Posts Available</h3>
+                        <p class="empty-state-text">The cybersecurity intelligence feed is currently empty. Be the first to share insights with the community.</p>
+                        {{if .IsGuest}}
+                        <a href="/login" class="empty-state-cta">
+                            <span class="cta-icon">🔑</span>
+                            <span class="cta-text">Login to Post</span>
+                        </a>
+                        {{else}}
+                        <a href="/post" class="empty-state-cta">
+                            <span class="cta-icon">✍️</span>
+                            <span class="cta-text">Create First Post</span>
+                        </a>
+                        {{end}}
+                    </div>
                 </div>
                 {{end}}
-              </div>
-            </div>
-          </article>
-          {{end}}
-        </section>
+            </section>
 
-        <!-- Empty feed state -->
-        {{if not .Posts}}
-        <div class="empty-state">
-          <div class="empty-state-icon">📭</div>
-          <h3 class="empty-state-title">No posts yet</h3>
-          <p class="empty-state-text">
-            Be the first to share something with the community.
-          </p>
-          {{if .IsGuest}}
-          <a href="/login" class="empty-state-cta">Login to post</a>
-          {{else}}
-          <a href="/post" class="empty-state-cta">Create your first post</a>
-          {{end}}
-        </div>
-        {{end}}
-
-        <!-- Footer -->
-        <footer class="footer-text">
-          <p>CyberForum — Secure communication platform</p>
-          <div class="footer-meta">
-            <span class="footer-note"
-              >All posts are encrypted and monitored for security
-              compliance</span
-            >
-          </div>
-        </footer>
+            <!-- Enhanced Footer -->
+            <footer class="footer-text">
+                <div class="footer-content">
+                    <p class="footer-title">CyberForum — Secure Communication Platform</p>
+                    <div class="footer-meta">
+                        <span class="footer-note">All communications encrypted • SOC2 compliant • 24/7 monitoring</span>
+                    </div>
+                </div>
+            </footer>
+        </main>
 
         <!-- Security Badge -->
-        <div class="security-badge">Share Knowledge. Build Community.</div>
-      </main>
+        <div class="security-badge">
+          Connected. Secure. Informed.
+        </div>
     </div>
-  </body>
+</body>
 </html>

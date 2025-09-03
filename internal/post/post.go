@@ -11,24 +11,27 @@ import (
 	"unicode"
 	"unicode/utf8"
 )
+
 type PostPageData struct {
 	Error string
 }
+
 var allowedCategories = map[string]bool{
-	"general":     true,
-    "network-security":     true,
-    "application-security": true,
-    "penetration-testing":  true,
-    "malware-analysis":     true,
-    "cryptography":         true,
-    "incident-response":    true,
-    "forensics":            true,
-    "threat-intel":         true,
-    "compliance":           true,
-    "career":               true,
+	"general":              true,
+	"network-security":     true,
+	"application-security": true,
+	"penetration-testing":  true,
+	"malware-analysis":     true,
+	"cryptography":         true,
+	"incident-response":    true,
+	"forensics":            true,
+	"threat-intel":         true,
+	"compliance":           true,
+	"career":               true,
 }
 
 var tmpl = template.Must(template.ParseFiles("static/templates/newpost.html"))
+
 func CreatePost(w http.ResponseWriter, r *http.Request) {
 
 	userID, err := db.GetUserID(r)
@@ -41,7 +44,7 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 	switch r.Method {
 
 	case http.MethodGet:
-		http.ServeFile(w, r, "static/templates/newpost.html")
+		tmpl.Execute(w, PostPageData{})
 		return
 
 	case http.MethodPost:
@@ -54,51 +57,50 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 		content := r.FormValue("content")
 		content = NormalizeContentKeepParagraphs(content)
 		if content == "" {
-	tmpl.Execute(w, PostPageData{Error: "Post content cannot be empty"})
+			tmpl.Execute(w, PostPageData{Error: "Post content cannot be empty"})
 			return
 		}
-		 	spaces := strings.TrimSpace(content)
+		spaces := strings.TrimSpace(content)
 		if spaces == "" {
-  tmpl.Execute(w, PostPageData{Error: "Post content cannot be  spaces"})
-            return
+			tmpl.Execute(w, PostPageData{Error: "Post content cannot be  spaces"})
+			return
 		}
-     runes := utf8.RuneCountInString(spaces)	
-
+		runes := utf8.RuneCountInString(spaces)
 
 		if runes > 1000 {
-	  tmpl.Execute(w, PostPageData{Error: "Post is too long"})
-            return
+			tmpl.Execute(w, PostPageData{Error: "Post is too long"})
+			return
 		}
-	
-		categories := r.Form["categories"] 
+
+		categories := r.Form["categories"]
 		if len(categories) == 0 {
 			http.Error(w, "Please select at least one category", http.StatusBadRequest)
 			return
 		}
-for _, c := range categories {
-    c = strings.TrimSpace(strings.ToLower(c)) // normalize
-    if !allowedCategories[c] {
-	  tmpl.Execute(w, PostPageData{Error: "Invalid category"})
-        return
-    }
-}
+		for _, c := range categories {
+			c = strings.TrimSpace(strings.ToLower(c)) // normalize
+			if !allowedCategories[c] {
+				tmpl.Execute(w, PostPageData{Error: "Invalid category"})
+				return
+			}
+		}
 		CreatedAt := time.Now()
-		
-		result, err := db.DB.Exec(`INSERT INTO posts (Post_Text, User_ID, Created_AT) VALUES (?, ?, ?)`, 
+
+		result, err := db.DB.Exec(`INSERT INTO posts (Post_Text, User_ID, Created_AT) VALUES (?, ?, ?)`,
 			content, userID, CreatedAt)
 		if err != nil {
 			log.Println("Error inserting post:", err)
 			tmpl.Execute(w, PostPageData{Error: "Failed to create post"})
 			return
 		}
-		
+
 		postID, err := result.LastInsertId()
 		if err != nil {
 			log.Println("Error getting last insert ID:", err)
 			tmpl.Execute(w, PostPageData{Error: "Failed to create post"})
 			return
 		}
-		
+
 		for _, category := range categories {
 			var categoryID int64
 			err := db.DB.QueryRow(`INSERT OR IGNORE INTO categories (Category_Name) VALUES (?) RETURNING Category_ID`, category).Scan(&categoryID)
@@ -109,13 +111,13 @@ for _, c := range categories {
 					continue
 				}
 			}
-			
+
 			_, err = db.DB.Exec(`INSERT INTO post_categories (Post_ID, Category_ID) VALUES (?, ?)`, postID, categoryID)
 			if err != nil {
 				log.Println("Error linking category:", err)
 			}
 		}
-		
+
 		http.Redirect(w, r, "/home", http.StatusSeeOther)
 		return
 
@@ -124,23 +126,18 @@ for _, c := range categories {
 	}
 }
 
-
 func NormalizeContentKeepParagraphs(s string) string {
 
 	s = strings.ReplaceAll(s, "\r\n", "\n")
 	s = strings.ReplaceAll(s, "\r", "\n")
 
-	
 	s = strings.TrimLeftFunc(s, unicode.IsSpace)
-
 
 	spaceTabs := regexp.MustCompile(`[ \t]+`)
 	s = spaceTabs.ReplaceAllString(s, " ")
 
-
 	trailingOnLine := regexp.MustCompile(`[ \t]+\n`)
 	s = trailingOnLine.ReplaceAllString(s, "\n")
-
 
 	s = strings.TrimRightFunc(s, unicode.IsSpace)
 

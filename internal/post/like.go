@@ -28,5 +28,6 @@ func Like(w http.ResponseWriter, r *http.Request) {
     }
 
 	db.AddLike(userID, postID)
+	
 	http.Redirect(w, r, "/home", http.StatusSeeOther)
 }

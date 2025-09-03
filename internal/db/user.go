@@ -14,26 +14,6 @@ func AddUser(username, email, password, firstName, lastName string) error {
 		return errors.New("username, email, and password are required")
 	}
 
-	
-	var usernameExists int
-	err := DB.QueryRow("SELECT COUNT(*) FROM users WHERE User_Name = ?", username).Scan(&usernameExists)
-	if err != nil {
-		log.Println("username check error:", err)
-		return errors.New("database error")
-	}
-	if usernameExists > 0 {
-		return errors.New("username is already taken")
-	}
-
-	var emailExists int
-	err = DB.QueryRow("SELECT COUNT(*) FROM users WHERE Email = ?", email).Scan(&emailExists)
-	if err != nil {
-		log.Println("email check error:", err)
-		return errors.New("database error")
-	}
-	if emailExists > 0 {
-		return errors.New("email is already registered")
-	}
 
 	hashedPassword, err := bcrypt.GenerateFromPassword([]byte(password), bcrypt.DefaultCost)
 	if err != nil {

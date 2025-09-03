@@ -44,6 +44,30 @@ func Register(w http.ResponseWriter, r *http.Request) {
 			tmpl.Execute(w, RegisterPageData{Error: "All fields are required"})
 			return
 		}
+	
+
+	
+	var usernameExists int
+	err := db.DB.QueryRow("SELECT COUNT(*) FROM users WHERE User_Name = ?", username).Scan(&usernameExists)
+	if err != nil {
+		log.Println("username check error:", err)
+		return
+	}
+	if usernameExists > 0 {
+	tmpl.Execute(w, RegisterPageData{Error: "username is already registered"})
+          return
+	}
+
+	var emailExists int
+	err = db.DB.QueryRow("SELECT COUNT(*) FROM users WHERE Email = ?", email).Scan(&emailExists)
+	if err != nil {
+		log.Println("email check error:", err)
+		return
+	}
+	if emailExists > 0 {
+		tmpl.Execute(w, RegisterPageData{Error: "email is already registered"})
+		return
+	}
 
 		namePattern := regexp.MustCompile(`^[A-Za-z]{2,40}$`)
 		if !namePattern.MatchString(firstName) || !namePattern.MatchString(lastName) {

@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"strings"
 )
 
 type RegisterPageData struct {
@@ -48,7 +49,7 @@ func Register(w http.ResponseWriter, r *http.Request) {
 
 	
 	var usernameExists int
-	err := db.DB.QueryRow("SELECT COUNT(*) FROM users WHERE User_Name = ?", username).Scan(&usernameExists)
+	err := db.DB.QueryRow("SELECT 1 FROM users WHERE User_Name = LOWER(?) LIMIT 1", strings.ToLower(username)).Scan(&usernameExists)
 	if err != nil {
 		log.Println("username check error:", err)
 		return
@@ -59,7 +60,7 @@ func Register(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var emailExists int
-	err = db.DB.QueryRow("SELECT COUNT(*) FROM users WHERE Email = ?", email).Scan(&emailExists)
+	err = db.DB.QueryRow("SELECT 1 FROM users WHERE Email = LOWER(?) LIMIT 1", strings.ToLower(email)).Scan(&emailExists)
 	if err != nil {
 		log.Println("email check error:", err)
 		return

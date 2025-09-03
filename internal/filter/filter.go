@@ -15,7 +15,7 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 	userID, _ := db.GetUserID(r)
 	isGuest := (userID == -1)
 	sortBy := r.FormValue("sortby")
-
+	
 	if err := r.ParseForm(); err != nil {
 		log.Println("Error parsing form:", err)
 		http.Error(w, "Failed to parse form", http.StatusBadRequest)
@@ -23,45 +23,66 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 	}
 	categories := r.Form["categories"]
 
-	Sql := `
-    SELECT p.Post_ID, u.User_Name, p.Post_Text, p.Created_At,
-    COALESCE(pl.like_count, 0)    AS like_count,
-    COALESCE(pl.dislike_count, 0) AS dislike_count,
-    GROUP_CONCAT(DISTINCT all_cats.Category_Name) AS categories
-	FROM posts p
-	JOIN users u ON u.User_ID = p.User_ID
-	LEFT JOIN (
-    	SELECT 
-        	Post_ID,
-        	SUM(CASE WHEN Post_Like = 1 THEN 1 ELSE 0 END) AS like_count,
-        	SUM(CASE WHEN Post_Like = 0 THEN 1 ELSE 0 END) AS dislike_count
-    	FROM post_likes
-    	GROUP BY Post_ID
-	) pl ON pl.Post_ID = p.Post_ID
-	LEFT JOIN post_categories pc ON pc.Post_ID = p.Post_ID
-	LEFT JOIN categories all_cats ON all_cats.Category_ID = pc.Category_ID
-	`
-
-	var rows *sql.Rows
-	var err error
-	var args []interface{}
+	var postIDs []int
+	var CatArgs []interface{}
 
 	if len(categories) > 0 {
 		placeholders := make([]string, len(categories))
 		for i := range categories {
 			placeholders[i] = "?"
-			args = append(args, categories[i])
+			CatArgs = append(CatArgs, categories[i])
 		}
+		
+		filterSQL := `
+			SELECT DISTINCT p.Post_ID
+			FROM posts p
+			JOIN post_categories pc ON pc.Post_ID = p.Post_ID
+			JOIN categories c ON c.Category_ID = pc.Category_ID
+			WHERE c.Category_Name IN (` + strings.Join(placeholders, ", ") + `)
+		`
 
-		Sql += ` WHERE EXISTS (
-            SELECT 1
-            FROM post_categories pc2
-            JOIN categories filter_cats ON filter_cats.Category_ID = pc2.Category_ID
-            WHERE pc2.Post_ID = p.Post_ID
-            AND filter_cats.Category_Name IN (` + strings.Join(placeholders, ", ") + `)
-        )`
+		idRows, err := db.DB.Query(filterSQL, CatArgs...)
+		if err != nil {
+			log.Println("Error fetching filtered post IDs:", err)
+			http.Error(w, "Failed to filter posts", http.StatusInternalServerError)
+			return
+		}
+		defer idRows.Close()
+		
+		for idRows.Next() {
+			var postID int
+			if err := idRows.Scan(&postID); err != nil {
+				log.Println("Error scanning post ID:", err)
+				continue
+			}
+			postIDs = append(postIDs, postID)
+		}
+		idRows.Close()
 	}
 
+
+	var PostIDsArgs []interface{}
+	Sql := `
+		SELECT p.Post_ID, u.User_Name, p.Post_Text, p.Created_At,
+		COALESCE(SUM(CASE WHEN pl.Post_Like = 1 THEN 1 ELSE 0 END), 0) AS like_count,
+		COALESCE(SUM(CASE WHEN pl.Post_Like = 0 THEN 1 ELSE 0 END), 0) AS dislike_count,
+		GROUP_CONCAT(DISTINCT c.Category_Name) as categories
+		FROM posts p
+		JOIN users u ON u.User_ID = p.User_ID
+		LEFT JOIN post_likes pl ON pl.Post_ID = p.Post_ID
+		LEFT JOIN post_categories pc ON pc.Post_ID = p.Post_ID
+		LEFT JOIN categories c ON c.Category_ID = pc.Category_ID
+	`
+	
+	if len(postIDs) > 0 {
+		placeholders := make([]string, len(postIDs))
+		for i := range postIDs {
+			placeholders[i] = "?"
+			PostIDsArgs = append(PostIDsArgs, postIDs[i])
+		}
+		Sql += ` WHERE p.Post_ID IN (` + strings.Join(placeholders, ", ") + `)`
+	}
+	
 	Sql += ` GROUP BY p.Post_ID`
 
 	switch sortBy {
@@ -79,24 +100,27 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 		Sql += ` ORDER BY p.Created_At DESC`
 	}
 
-	if len(args) > 0 {
-		rows, err = db.DB.Query(Sql, args...)
+	// Execute the main query
+	var rows *sql.Rows
+	var err error
+	if len(postIDs) > 0 {
+		rows, err = db.DB.Query(Sql, PostIDsArgs...)
 	} else {
 		rows, err = db.DB.Query(Sql)
 	}
+	
 	if err != nil {
 		log.Println("Error executing query:", err)
 		http.Error(w, "Failed to retrieve posts", http.StatusInternalServerError)
 		return
 	}
-
 	defer rows.Close()
 
 	var posts []models.Post
 	for rows.Next() {
 		var p models.Post
 		var categoriesString string
-		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.CreatedAt,
+		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.CreatedAt, 
 			&p.LikeCount, &p.DislikeCount, &categoriesString); err != nil {
 			log.Println("Error scanning post:", err)
 			continue

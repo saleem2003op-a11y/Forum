@@ -2,6 +2,7 @@ package post
 
 import (
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"net/http"
 	"strconv"
 )
@@ -9,19 +10,19 @@ import (
 func DisLike(w http.ResponseWriter, r *http.Request) {
 	userID, err := db.GetUserID(r)
 	if err != nil {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		errorpage.RenderError(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
 	if r.Method != http.MethodPost {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		errorpage.RenderError(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
           var exists int
 
 	postID, _ := strconv.Atoi(r.FormValue("post_id"))
 		   if err := db.DB.QueryRow(`SELECT 0 FROM posts WHERE Post_ID = ?`, postID).Scan(&exists); err != nil {
-        http.Error(w, "Invalid post_id", http.StatusBadRequest)
+        errorpage.RenderError(w, "Invalid post_id", http.StatusBadRequest)
         return
     }
 

@@ -3,6 +3,7 @@ package filter
 import (
 	"database/sql"
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"forum/internal/models"
 	"forum/internal/utils"
 	"html/template"
@@ -15,10 +16,11 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 	userID, _ := db.GetUserID(r)
 	isGuest := (userID == -1)
 	sortBy := r.FormValue("sortby")
-	
+
 	if err := r.ParseForm(); err != nil {
 		log.Println("Error parsing form:", err)
-		http.Error(w, "Failed to parse form", http.StatusBadRequest)
+		errorpage.RenderError(w, "Failed to parse form", http.StatusBadRequest)
+
 		return
 	}
 	categories := r.Form["categories"]
@@ -32,7 +34,7 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 			placeholders[i] = "?"
 			CatArgs = append(CatArgs, categories[i])
 		}
-		
+
 		filterSQL := `
 			SELECT DISTINCT p.Post_ID
 			FROM posts p
@@ -44,11 +46,12 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 		idRows, err := db.DB.Query(filterSQL, CatArgs...)
 		if err != nil {
 			log.Println("Error fetching filtered post IDs:", err)
-			http.Error(w, "Failed to filter posts", http.StatusInternalServerError)
+			errorpage.RenderError(w, "Failed to filter posts", http.StatusInternalServerError)
+
 			return
 		}
 		defer idRows.Close()
-		
+
 		for idRows.Next() {
 			var postID int
 			if err := idRows.Scan(&postID); err != nil {
@@ -59,7 +62,6 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 		}
 		idRows.Close()
 	}
-
 
 	var PostIDsArgs []interface{}
 	Sql := `
@@ -73,7 +75,7 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 		LEFT JOIN post_categories pc ON pc.Post_ID = p.Post_ID
 		LEFT JOIN categories c ON c.Category_ID = pc.Category_ID
 	`
-	
+
 	if len(postIDs) > 0 {
 		placeholders := make([]string, len(postIDs))
 		for i := range postIDs {
@@ -82,7 +84,7 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 		}
 		Sql += ` WHERE p.Post_ID IN (` + strings.Join(placeholders, ", ") + `)`
 	}
-	
+
 	Sql += ` GROUP BY p.Post_ID`
 
 	switch sortBy {
@@ -108,10 +110,10 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 	} else {
 		rows, err = db.DB.Query(Sql)
 	}
-	
+
 	if err != nil {
 		log.Println("Error executing query:", err)
-		http.Error(w, "Failed to retrieve posts", http.StatusInternalServerError)
+			errorpage.RenderError(w, "Failed to filter posts", http.StatusInternalServerError)
 		return
 	}
 	defer rows.Close()
@@ -120,7 +122,7 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 	for rows.Next() {
 		var p models.Post
 		var categoriesString string
-		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.CreatedAt, 
+		if err := rows.Scan(&p.PostID, &p.Username, &p.PostText, &p.CreatedAt,
 			&p.LikeCount, &p.DislikeCount, &categoriesString); err != nil {
 			log.Println("Error scanning post:", err)
 			continue
@@ -186,7 +188,7 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.New("filteredposts.html").Funcs(utils.TemplateFuncs).ParseFiles("static/templates/filteredposts.html")
 	if err != nil {
 		log.Println("Template parse error:", err)
-		http.Error(w, "Template error", http.StatusInternalServerError)
+			errorpage.RenderError(w, "Template parse error:", http.StatusInternalServerError)
 		return
 	}
 

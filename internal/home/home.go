@@ -2,6 +2,7 @@ package home
 
 import (
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"forum/internal/models"
 	"forum/internal/utils"
 	"html/template"
@@ -114,7 +115,8 @@ func MainPage(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.New("home.html").Funcs(utils.TemplateFuncs).ParseFiles("static/templates/home.html")
 	if err != nil {
 		log.Println("Template parse error:", err)
-		http.Error(w, "Template error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Template error", http.StatusInternalServerError)
+
 		return
 	}
 

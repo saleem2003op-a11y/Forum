@@ -1,18 +1,19 @@
 package home
 
 import (
-    "forum/internal/db"
-    "forum/internal/models"
-    "html/template"
-    "log"
-    "net/http"
+	"forum/internal/db"
+	"forum/internal/errorpage"
+	"forum/internal/models"
+	"html/template"
+	"log"
+	"net/http"
 )
 
 func Profile(w http.ResponseWriter, r *http.Request) {
     userID, err := db.GetUserID(r)
     if err != nil {
         log.Println(err)
-        http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		errorpage.RenderError(w, "Unauthorized", http.StatusUnauthorized)
         return
     }
 
@@ -27,7 +28,7 @@ func Profile(w http.ResponseWriter, r *http.Request) {
     ).Scan(&p.Username, &p.Email, &p.FirstName, &p.LastName)
     if err != nil {
         log.Println("Profile query error:", err)
-        http.Error(w, "Server error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
         return
     }
 
@@ -42,19 +43,19 @@ func Profile(w http.ResponseWriter, r *http.Request) {
     ).Scan(&p.MyPosts, &p.MyLikesGiven, &p.MyComments)
     if err != nil {
         log.Println("Profile counts query error:", err)
-        http.Error(w, "Server error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
         return
     }
 
     tmpl, err := template.ParseFiles("static/templates/profile.html")
     if err != nil {
         log.Println("Template parse error:", err)
-        http.Error(w, "Server error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
         return
     }
     if err := tmpl.Execute(w, p); err != nil {
         log.Println("Template execution error:", err)
-        http.Error(w, "Server error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
         return
     }
 }

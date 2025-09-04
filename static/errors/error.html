@@ -26,9 +26,8 @@
                 </div>
                 
                 <h1 class="error-title">System Error</h1>
-                
                 <p class="error-subtitle">
-                    Something went wrong while processing your request. Our security team has been notified.
+                    Something went wrong while processing your request.
                 </p>
             </div>
 
@@ -36,9 +35,9 @@
             <div class="post-card error-card">
                 <div class="error-details">
                     <div class="error-icon-large">🔧</div>
-                    
                     <div class="error-message-section">
                         <h3 class="error-message-title">Error Details</h3>
+                          <h2 class="error-title">{{.Code}} — {{.CodeText}}</h2>
                         <div class="error-message">
                             <div class="error-text">{{.Error}}</div>
                         </div>
@@ -51,65 +50,13 @@
                         <span class="btn-icon">🏠</span>
                         <span class="btn-text">Return to Homepage</span>
                     </a>
-                    
-                    <div class="secondary-actions">
-                        <a href="javascript:history.back()" class="back-link secondary">
-                            <span class="btn-icon">←</span>
-                            <span class="btn-text">Go Back</span>
-                        </a>
-                        <a href="javascript:location.reload()" class="back-link secondary">
-                            <span class="btn-icon">🔄</span>
-                            <span class="btn-text">Try Again</span>
-                        </a>
-                    </div>
-                </div>
-
-                <!-- Error Info -->
-                <div class="error-info">
-                    <div class="error-help">
-                        <div class="help-icon">💡</div>
-                        <div class="help-content">
-                            <p class="help-title">Need Help?</p>
-                            <p class="help-text">If this error persists, please contact our support team with the error details above.</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Error Status Panel -->
-            <div class="error-status-panel">
-                <div class="status-header">
-                    <span class="status-icon">📊</span>
-                    <span class="status-title">System Status</span>
-                </div>
-                
-                <div class="status-items">
-                    <div class="status-item">
-                        <div class="status-indicator active"></div>
-                        <div class="status-label">Core Services</div>
-                        <div class="status-value">Operational</div>
-                    </div>
-                    
-                    <div class="status-item">
-                        <div class="status-indicator active"></div>
-                        <div class="status-label">Database</div>
-                        <div class="status-value">Operational</div>
-                    </div>
-                    
-                    <div class="status-item">
-                        <div class="status-indicator warning"></div>
-                        <div class="status-label">Request Processing</div>
-                        <div class="status-value">Degraded</div>
-                    </div>
                 </div>
             </div>
 
             <!-- Footer -->
             <footer class="footer-text">
                 <p>Error logged and monitored for system improvement</p>
-                <div class="footer-meta">
-                    <span class="footer-note">Incident ID: ERR-{{now.Unix}} • All errors are automatically reported</span>
-                </div>
+
             </footer>
         </div>
 

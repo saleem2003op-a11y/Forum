@@ -2,6 +2,7 @@ package post
 
 import (
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"forum/internal/models"
 	"forum/internal/utils"
 	"html/template"
@@ -13,7 +14,7 @@ func MyLikes(w http.ResponseWriter, r *http.Request) {
 	userID, err := db.GetUserID(r)
 	if err != nil {
 		log.Println("Error getting user ID:", err)
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		errorpage.RenderError(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
@@ -30,7 +31,7 @@ func MyLikes(w http.ResponseWriter, r *http.Request) {
 	rows, err := db.DB.Query(sql, userID)
 	if err != nil {
 		log.Println("Error fetching liked posts:", err)
-		http.Error(w, "Failed to load posts", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
 		return
 	}
 	defer rows.Close()
@@ -88,7 +89,7 @@ func MyLikes(w http.ResponseWriter, r *http.Request) {
 	tmpl, err := template.New("mylikes.html").Funcs(utils.TemplateFuncs).ParseFiles("static/templates/mylikes.html")
 	if err != nil {
 		log.Println("Template parse error:", err)
-		http.Error(w, "Template error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Template parse error", http.StatusInternalServerError)
 		return
 	}
 

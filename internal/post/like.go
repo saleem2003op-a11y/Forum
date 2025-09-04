@@ -1,8 +1,8 @@
 package post
 
 import (
-	
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"net/http"
 	"strconv"
 )
@@ -10,20 +10,20 @@ import (
 func Like(w http.ResponseWriter, r *http.Request) {
 	userID, err := db.GetUserID(r)
 	if err != nil {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		errorpage.RenderError(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
 	if r.Method != http.MethodPost {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		errorpage.RenderError(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
 	postID, _ := strconv.Atoi(r.FormValue("post_id"))
     var exists int
     if err := db.DB.QueryRow(`SELECT 1 FROM posts WHERE Post_ID = ?`, postID).Scan(&exists); err != nil {
-        // Not found or real error
-        http.Error(w, "Invalid post_id", http.StatusBadRequest)
+
+        errorpage.RenderError(w, "Invalid post_id", http.StatusBadRequest)
         return
     }
 

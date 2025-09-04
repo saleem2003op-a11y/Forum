@@ -6,6 +6,8 @@ import (
 	"log"
 	"net/http"
 	"strconv"
+	"strings"
+	"unicode/utf8"
 )
 
 // CreateComment handles adding a new comment to a post
@@ -29,7 +31,22 @@ func CreateComment(w http.ResponseWriter, r *http.Request) {
 		errorpage.RenderError(w, "Comment cannot be empty", http.StatusBadRequest)
 		return
 	}
+	spaces := strings.TrimSpace(commentText)
+	if spaces == "" {
+			errorpage.RenderError(w, "Post content cannot be  spaces", http.StatusBadRequest)
+return
+	}
+	runes := utf8.RuneCountInString(spaces)
+	if runes > 400 {
+			errorpage.RenderError(w, "Comment is too long", http.StatusBadRequest)
+    return
+	}
+	 var exists int
+    if err := db.DB.QueryRow(`SELECT 1 FROM posts WHERE Post_ID = ?`, postID).Scan(&exists); err != nil {
 
+        errorpage.RenderError(w, "Invalid post_id", http.StatusBadRequest)
+        return
+    }
 	_, err = db.DB.Exec(`INSERT INTO comments (Comment_Text, Post_ID, User_ID) VALUES (?, ?, ?)`,
 		commentText, postID, userID)
 	if err != nil {

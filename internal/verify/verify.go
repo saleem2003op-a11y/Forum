@@ -2,6 +2,7 @@ package verify
 
 import (
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"forum/internal/pending"
 	"html/template"
 	"net/http"
@@ -26,7 +27,7 @@ func Show(w http.ResponseWriter, r *http.Request) {
 
 func Submit(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		errorpage.RenderError(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 	email := r.FormValue("email")
@@ -63,7 +64,7 @@ func Submit(w http.ResponseWriter, r *http.Request) {
 
 func Cancel(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		errorpage.RenderError(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 

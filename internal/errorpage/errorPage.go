@@ -1,3 +1,4 @@
+// internal/errorpage/errorPage.go
 package errorpage
 
 import (
@@ -6,12 +7,19 @@ import (
 )
 
 type ErrorPageData struct {
-	Error string
+	Error    string
+	Code     int
+	CodeText string
+
 }
 
+var errTmpl = template.Must(template.ParseFiles("static/errors/error.html"))
+
 func RenderError(w http.ResponseWriter, errMsg string, code int) {
-	tmpl := template.Must(template.ParseFiles("static/errors/error.html"))
-	data := ErrorPageData{Error: errMsg}
 	w.WriteHeader(code)
-	tmpl.Execute(w, data)
+	_ = errTmpl.Execute(w, ErrorPageData{
+		Error:    errMsg,
+		Code:     code,
+		CodeText: http.StatusText(code),
+	})
 }

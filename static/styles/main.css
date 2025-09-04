@@ -2753,3 +2753,8 @@ details.dropdown { width: 100%; }
   .logo { font-size: 1.125rem; }
   .security-badge { font-size: 0.8rem; padding: 6px 8px; }
 }
+.error-message .error-text {
+  color: #ffb3b3;        /* high contrast on your dark/red panel */
+  white-space: pre-wrap; /* keep line breaks if your message has them */
+  font-weight: 600;
+}

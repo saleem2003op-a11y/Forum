@@ -1,6 +1,7 @@
 package post
 
 import (
+	"fmt"
 	"forum/internal/db"
 	"forum/internal/errorpage"
 	"html/template"
@@ -37,7 +38,7 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 	userID, err := db.GetUserID(r)
 	if err != nil {
 		log.Println(err)
-		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
@@ -52,7 +53,7 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 			errorpage.RenderError(w, "Bad Request", http.StatusBadRequest)
 			return
 		}
-
+          fmt.Println(err)
 		content := r.FormValue("content")
 		content = NormalizeContentKeepParagraphs(content)
 		if content == "" {
@@ -66,7 +67,7 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 		}
 		runes := utf8.RuneCountInString(spaces)
 
-		if runes > 1000 {
+		if runes > 500 {
 			tmpl.Execute(w, PostPageData{Error: "Post is too long"})
 			return
 		}
@@ -79,7 +80,7 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 		for _, c := range categories {
 			c = strings.TrimSpace(strings.ToLower(c)) // normalize
 			if !allowedCategories[c] {
-				tmpl.Execute(w, PostPageData{Error: "Invalid category"})
+	errorpage.RenderError(w, "Invalid category", http.StatusBadRequest)
 				return
 			}
 		}

@@ -2,6 +2,7 @@ package post
 
 import (
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"forum/internal/models"
 	"forum/internal/utils"
 	"html/template"
@@ -15,7 +16,7 @@ func MyPost(w http.ResponseWriter, r *http.Request) {
 	userID, err := db.GetUserID(r)
 	if err != nil {
 		log.Println("Error getting user ID:", err)
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		errorpage.RenderError(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
@@ -47,7 +48,7 @@ ORDER BY p.Created_At DESC;`
 	rows, err := db.DB.Query(sql, userID)
 	if err != nil {
 		log.Println("Error fetching user posts:", err)
-		http.Error(w, "Failed to load posts", http.StatusInternalServerError)
+				errorpage.RenderError(w, "Failed to load posts", http.StatusInternalServerError)
 		return
 	}
 	defer rows.Close()
@@ -117,7 +118,7 @@ ORDER BY p.Created_At DESC;`
 	tmpl, err := template.New("myposts.html").Funcs(utils.TemplateFuncs).ParseFiles("static/templates/myposts.html")
 	if err != nil {
 		log.Println("Template parse error:", err)
-		http.Error(w, "Template error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Template parse error:", http.StatusInternalServerError)
 		return
 	}
 

@@ -2849,8 +2849,14 @@ header::before {
 
 .profile-stats {
     display: flex;
+    flex-direction: column;
     gap: 8px;
-}
+ }
+
+ .profile-status {
+    display: flex;
+    gap: 8px;
+ }
 
 .stat-chip {
     background: rgba(0, 255, 136, 0.1);
@@ -2861,7 +2867,7 @@ header::before {
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
-}
+ }
 
 /* Enhanced Profile Details */
 .profile-details {
@@ -4192,40 +4198,5 @@ header::before {
     z-index: -1;         /* sits behind all page content */
   }
   
-  /* Let the gradient show through everywhere */
-  html, body {
-    background: transparent !important; /* body had gradient before; move it to container::before */
-  }
-  
-  main,
-  .posts-content,
-  .home-page,
-  .posts-container,
-  .posts-feed,
-  .filter-sort,
-  section,
-  footer,
-  .footer-text,
-  .footer-content {
-    background: transparent !important;
-  }
-  
-  /* Keep cards/glass translucent (not solid) */
-  header,
-  .post-card,
-  .empty-state,
-  .features-panel,
-  .security-benefits-panel,
-  .guidelines-panel,
-  .help-panel {
-    background: var(--glass-bg) !important;
-    border: 1px solid var(--glass-border);
-    backdrop-filter: blur(20px);
-  }
-  
-  /* Clean dupe that can cause weird layout: keep one cap only */
-  .post-content {
-    /* remove the earlier 200px cap if still present */
-    /* max-height: 200px; */
-  }
+
   

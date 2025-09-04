@@ -2627,3 +2627,129 @@
     background-attachment: fixed;
     z-index: -1;         
   }
+
+/* ===== Appended: Mobile fixes ===== */
+/* ===== CyberForum Mobile Fixes (place after main.css) ===== */
+
+/* Prevent horizontal scrolling and ensure media is fluid */
+html, body { width: 100%; overflow-x: hidden; }
+img, video, iframe { max-width: 100%; height: auto; display: block; }
+
+/* Long strings shouldn't blow layouts */
+.post-content,
+.comment-text,
+.username,
+.detail-value,
+.footer-note { overflow-wrap: anywhere; word-break: break-word; }
+
+/* Base flexible layouts for common bars */
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.action-bar .action-buttons,
+.filter-bar { display: flex; gap: 8px; align-items: stretch; }
+
+/* Inputs fill width by default (still fine on desktop) */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+select,
+textarea,
+.form-input,
+.form-textarea { width: 100%; }
+
+/* Buttons are thumb-friendly */
+button,
+a.btn-back,
+a.btn-new-post,
+a.btn-login,
+.btn-apply,
+.like-btn,
+.dislike-btn,
+.comment-like-btn,
+.comment-dislike-btn,
+.login-submit-btn,
+.register-submit-btn,
+.submit-btn,
+.verify-submit-btn,
+.cancel-btn {
+  min-height: 44px;
+  padding: 10px 12px;
+}
+
+/* Details dropdown safe sizing */
+details.dropdown { width: 100%; }
+.dropdown-label { display: block; }
+.dropdown-content { max-height: 280px; overflow: auto; }
+
+/* Comment composer layout */
+.comment-input-group { display: flex; gap: 8px; align-items: flex-start; }
+.comment-textarea { min-height: 120px; }
+
+/* Engage buttons row */
+.engagement-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.comment-engagement-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Cards spacing */
+.post-card { padding: 12px; }
+
+/* Meta wraps cleanly */
+.post-header .post-meta { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.post-categories { display: flex; flex-wrap: wrap; gap: 6px; }
+.category-tag { margin-top: 2px; }
+
+/* Forms */
+.form-row { display: flex; gap: 12px; }
+.form-group { min-width: 0; }
+
+/* Status panel grid */
+.status-items { display: grid; gap: 8px; }
+
+/* Profile layout */
+.profile-info { display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: center; }
+.profile-stats { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Error actions layout */
+.error-actions { display: flex; gap: 8px; align-items: stretch; }
+.error-actions .secondary-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Feed grid (single column by default to be safe) */
+.posts-feed { display: grid; grid-template-columns: 1fr; gap: 12px; }
+
+/* --- Breakpoints --- */
+
+@media (max-width: 768px) {
+  .container { padding-left: 12px; padding-right: 12px; }
+
+  /* Header/auth */
+  .auth-buttons { width: 100%; display: flex; gap: 8px; flex-wrap: wrap; }
+  .auth-buttons a { flex: 1 1 160px; text-align: center; }
+
+  /* Page headers */
+  .home-header-section,
+  .newpost-header-section,
+  .verify-header-section,
+  .error-header-section,
+  .profile-header-section { padding: 8px 0; }
+
+  .home-page-title,
+  .newpost-page-title,
+  .verify-title,
+  .error-title,
+  .profile-page-title { font-size: clamp(1.25rem, 5vw, 1.75rem); }
+
+  /* Filters become stacked */
+  .filter-form .filter-item { flex: 1 1 160px; min-width: 160px; }
+  .filter-form select,
+  .filter-form .btn-apply { width: 100%; }
+
+  /* Comments section */
+  .comment-form .comment-input-group { flex-direction: column; }
+
+  /* Error/status */
+  .status-items { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 480px) {
+  .auth-buttons a { flex: 1 1 100%; }
+  .logo { font-size: 1.125rem; }
+  .security-badge { font-size: 0.8rem; padding: 6px 8px; }
+}

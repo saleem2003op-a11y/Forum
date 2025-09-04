@@ -2,6 +2,7 @@ package comment
 
 import (
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"log"
 	"net/http"
 	"strconv"
@@ -12,12 +13,12 @@ func CreateComment(w http.ResponseWriter, r *http.Request) {
 	userID, err := db.GetUserID(r)
 	if err != nil {
 		log.Println(err)
-	http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		errorpage.RenderError(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
 	if r.Method != http.MethodPost {
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		errorpage.RenderError(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -25,7 +26,7 @@ func CreateComment(w http.ResponseWriter, r *http.Request) {
 	commentText := r.FormValue("comment_text")
 
 	if commentText == "" {
-		http.Error(w, "Comment cannot be empty", http.StatusBadRequest)
+		errorpage.RenderError(w, "Comment cannot be empty", http.StatusBadRequest)
 		return
 	}
 
@@ -33,7 +34,7 @@ func CreateComment(w http.ResponseWriter, r *http.Request) {
 		commentText, postID, userID)
 	if err != nil {
 		log.Println("Error inserting comment:", err)
-		http.Error(w, "Failed to create comment", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Failed to create comment", http.StatusInternalServerError)
 		return
 	}
 
@@ -43,33 +44,32 @@ func CreateComment(w http.ResponseWriter, r *http.Request) {
 
 func Like(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		errorpage.RenderError(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
 	userID, err := db.GetUserID(r)
 	if err != nil || userID <= 0 {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		errorpage.RenderError(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
 	cidStr := r.FormValue("comment_id")
 	cid, err := strconv.Atoi(cidStr)
 
-	    var exists int
-    if err := db.DB.QueryRow(`SELECT 1 FROM comments WHERE Comment_ID = ?`, cid).Scan(&exists); err != nil {
-        // Not found or real error
-        http.Error(w, "Invalid comment_id", http.StatusBadRequest)
-        return
-    }
+	var exists int
+	if err := db.DB.QueryRow(`SELECT 1 FROM comments WHERE Comment_ID = ?`, cid).Scan(&exists); err != nil {
+		errorpage.RenderError(w, "Invalid comment_id", http.StatusBadRequest)
+		return
+	}
 	if err != nil || cid <= 0 {
-		http.Error(w, "Bad request", http.StatusBadRequest)
+		errorpage.RenderError(w, "Bad request", http.StatusBadRequest)
 		return
 	}
 
 	if err := db.AddCommentLike(userID, cid, true); err != nil {
 		log.Println("AddCommentLike error:", err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
 		return
 	}
 
@@ -78,34 +78,32 @@ func Like(w http.ResponseWriter, r *http.Request) {
 
 func DisLike(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		errorpage.RenderError(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
 	userID, err := db.GetUserID(r)
 	if err != nil || userID <= 0 {
-		http.Error(w, "Unauthorized", http.StatusUnauthorized)
+		errorpage.RenderError(w, "Unauthorized", http.StatusUnauthorized)
 		return
 	}
 
 	cidStr := r.FormValue("comment_id")
 	cid, err := strconv.Atoi(cidStr)
 	if err != nil || cid <= 0 {
-		http.Error(w, "Bad request", http.StatusBadRequest)
+		errorpage.RenderError(w, "Bad request", http.StatusBadRequest)
 		return
 	}
 
-	    var exists int
-    if err := db.DB.QueryRow(`SELECT 0 FROM comments WHERE Comment_ID = ?`, cid).Scan(&exists); err != nil {
-        // Not found or real error
-        http.Error(w, "Invalid comment_id", http.StatusBadRequest)
-        return
-    }
-
+	var exists int
+	if err := db.DB.QueryRow(`SELECT 0 FROM comments WHERE Comment_ID = ?`, cid).Scan(&exists); err != nil {
+		errorpage.RenderError(w, "Invalid comment_id", http.StatusBadRequest)
+		return
+	}
 
 	if err := db.AddCommentLike(userID, cid, false); err != nil {
 		log.Println("AddCommentDislike error:", err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
 		return
 	}
 

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - CyberForum</title>
+    <link rel="stylesheet" href="/static/styles/main.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <a href="/" class="logo">CyberForum</a>
+            <div class="auth-buttons">
+                <a href="/login" class="login-btn">Login</a>
+                <a href="/register" class="signup-btn">Create Account</a>
+            </div>
+        </header>
+
+        <!-- Error Content -->
+        <div class="error-content">
+            <div class="error-header-section">
+                <div class="error-badge">
+                    <span class="badge-icon">⚠️</span>
+                    <span class="badge-text">System Alert</span>
+                </div>
+                
+                <h1 class="error-title">System Error</h1>
+                
+                <p class="error-subtitle">
+                    Something went wrong while processing your request. Our security team has been notified.
+                </p>
+            </div>
+
+            <!-- Error Card -->
+            <div class="post-card error-card">
+                <div class="error-details">
+                    <div class="error-icon-large">🔧</div>
+                    
+                    <div class="error-message-section">
+                        <h3 class="error-message-title">Error Details</h3>
+                        <div class="error-message">
+                            <div class="error-text">{{.Error}}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Actions -->
+                <div class="error-actions">
+                    <a href="/" class="back-link primary">
+                        <span class="btn-icon">🏠</span>
+                        <span class="btn-text">Return to Homepage</span>
+                    </a>
+                    
+                    <div class="secondary-actions">
+                        <a href="javascript:history.back()" class="back-link secondary">
+                            <span class="btn-icon">←</span>
+                            <span class="btn-text">Go Back</span>
+                        </a>
+                        <a href="javascript:location.reload()" class="back-link secondary">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">Try Again</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Error Info -->
+                <div class="error-info">
+                    <div class="error-help">
+                        <div class="help-icon">💡</div>
+                        <div class="help-content">
+                            <p class="help-title">Need Help?</p>
+                            <p class="help-text">If this error persists, please contact our support team with the error details above.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Error Status Panel -->
+            <div class="error-status-panel">
+                <div class="status-header">
+                    <span class="status-icon">📊</span>
+                    <span class="status-title">System Status</span>
+                </div>
+                
+                <div class="status-items">
+                    <div class="status-item">
+                        <div class="status-indicator active"></div>
+                        <div class="status-label">Core Services</div>
+                        <div class="status-value">Operational</div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <div class="status-indicator active"></div>
+                        <div class="status-label">Database</div>
+                        <div class="status-value">Operational</div>
+                    </div>
+                    
+                    <div class="status-item">
+                        <div class="status-indicator warning"></div>
+                        <div class="status-label">Request Processing</div>
+                        <div class="status-value">Degraded</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer -->
+            <footer class="footer-text">
+                <p>Error logged and monitored for system improvement</p>
+                <div class="footer-meta">
+                    <span class="footer-note">Incident ID: ERR-{{now.Unix}} • All errors are automatically reported</span>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Security Badge -->
+        <div class="security-badge">
+          Secure. Monitored. Protected.
+        </div>
+    </div>
+</body>
+</html>

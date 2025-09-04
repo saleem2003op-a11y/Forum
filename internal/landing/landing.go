@@ -2,6 +2,7 @@ package landing
 
 import (
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"html/template"
 	"log"
 	"net/http"
@@ -12,7 +13,7 @@ var tmpl = template.Must(template.ParseFiles("static/templates/landing.html"))
 func Landing(w http.ResponseWriter, r *http.Request) {
 	// GET only
 	if r.Method != http.MethodGet {
-		http.Error(w, "Method Not Allowed", http.StatusMethodNotAllowed)
+		errorpage.RenderError(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 		return
 	}
 
@@ -25,6 +26,6 @@ func Landing(w http.ResponseWriter, r *http.Request) {
 	// Render landing
 	if err := tmpl.Execute(w, nil); err != nil {
 		log.Println("landing template execute error:", err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
 	}
 }

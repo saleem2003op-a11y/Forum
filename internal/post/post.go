@@ -2,6 +2,7 @@ package post
 
 import (
 	"forum/internal/db"
+	"forum/internal/errorpage"
 	"html/template"
 	"log"
 	"net/http"
@@ -33,16 +34,14 @@ var allowedCategories = map[string]bool{
 var tmpl = template.Must(template.ParseFiles("static/templates/newpost.html"))
 
 func CreatePost(w http.ResponseWriter, r *http.Request) {
-
 	userID, err := db.GetUserID(r)
 	if err != nil {
 		log.Println(err)
-		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
 		return
 	}
 
 	switch r.Method {
-
 	case http.MethodGet:
 		tmpl.Execute(w, PostPageData{})
 		return
@@ -50,7 +49,7 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 	case http.MethodPost:
 		if err := r.ParseForm(); err != nil {
 			log.Println("Error parsing form:", err)
-			http.Error(w, "Failed to parse form", http.StatusBadRequest)
+			errorpage.RenderError(w, "Bad Request", http.StatusBadRequest)
 			return
 		}
 
@@ -74,7 +73,7 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 
 		categories := r.Form["categories"]
 		if len(categories) == 0 {
-			http.Error(w, "Please select at least one category", http.StatusBadRequest)
+			errorpage.RenderError(w, "Please select at least one category", http.StatusBadRequest)
 			return
 		}
 		for _, c := range categories {
@@ -90,14 +89,14 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 			content, userID, CreatedAt)
 		if err != nil {
 			log.Println("Error inserting post:", err)
-			tmpl.Execute(w, PostPageData{Error: "Failed to create post"})
+			errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
 			return
 		}
 
 		postID, err := result.LastInsertId()
 		if err != nil {
 			log.Println("Error getting last insert ID:", err)
-			tmpl.Execute(w, PostPageData{Error: "Failed to create post"})
+			errorpage.RenderError(w, "Internal Server Error", http.StatusInternalServerError)
 			return
 		}
 
@@ -122,15 +121,13 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 		return
 
 	default:
-		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
+		errorpage.RenderError(w, "Method Not Allowed", http.StatusMethodNotAllowed)
 	}
 }
 
 func NormalizeContentKeepParagraphs(s string) string {
-
 	s = strings.ReplaceAll(s, "\r\n", "\n")
 	s = strings.ReplaceAll(s, "\r", "\n")
-
 	s = strings.TrimLeftFunc(s, unicode.IsSpace)
 
 	spaceTabs := regexp.MustCompile(`[ \t]+`)
@@ -140,6 +137,5 @@ func NormalizeContentKeepParagraphs(s string) string {
 	s = trailingOnLine.ReplaceAllString(s, "\n")
 
 	s = strings.TrimRightFunc(s, unicode.IsSpace)
-
 	return s
 }

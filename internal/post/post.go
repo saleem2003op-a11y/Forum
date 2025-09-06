@@ -80,7 +80,7 @@ func CreatePost(w http.ResponseWriter, r *http.Request) {
 		for _, c := range categories {
 			c = strings.TrimSpace(strings.ToLower(c)) // normalize
 			if !allowedCategories[c] {
-	errorpage.RenderError(w, "Invalid category", http.StatusBadRequest)
+				errorpage.RenderError(w, "Invalid category", http.StatusBadRequest)
 				return
 			}
 		}

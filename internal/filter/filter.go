@@ -12,10 +12,39 @@ import (
 	"strings"
 )
 
+var allowedCategories = map[string]bool{
+	"general":              true,
+	"network-security":     true,
+	"application-security": true,
+	"penetration-testing":  true,
+	"malware-analysis":     true,
+	"cryptography":         true,
+	"incident-response":    true,
+	"forensics":            true,
+	"threat-intel":         true,
+	"compliance":           true,
+	"career":               true,
+}
+
+var AllowedSortBy = map[string]bool{
+	"oldest":        true,
+	"most_liked":   true,
+	"most_disliked": true,
+	"least_liked":  true,
+	"least_disliked": true,
+	"newest":       true,
+}
+
+
 func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 	userID, _ := db.GetUserID(r)
 	isGuest := (userID == -1)
 	sortBy := r.FormValue("sortby")
+
+	for !AllowedSortBy[sortBy] {
+		errorpage.RenderError(w, "Invalid sort option", http.StatusBadRequest)
+		return
+	}
 
 	if err := r.ParseForm(); err != nil {
 		log.Println("Error parsing form:", err)
@@ -33,6 +62,14 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 		for i := range categories {
 			placeholders[i] = "?"
 			CatArgs = append(CatArgs, categories[i])
+		}
+
+		for _, c := range categories {
+			c = strings.TrimSpace(strings.ToLower(c)) // normalize
+			if !allowedCategories[c] {
+				errorpage.RenderError(w, "Invalid category", http.StatusBadRequest)
+				return
+			}
 		}
 
 		filterSQL := `
@@ -142,7 +179,7 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 			FROM comments c
 			JOIN users u ON c.User_ID = u.User_ID
 			WHERE c.Post_ID = ?
-			ORDER BY c.Comment_ID ASC`, p.PostID)
+			ORDER BY c.Created_At DESC`, p.PostID)
 		if cerr != nil {
 			log.Println("Error fetching comments:", cerr)
 			posts = append(posts, p)

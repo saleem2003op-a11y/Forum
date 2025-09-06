@@ -69,7 +69,7 @@ func MainPage(w http.ResponseWriter, r *http.Request) {
 			FROM comments c
 			JOIN users u ON c.User_ID = u.User_ID
 			WHERE c.Post_ID = ?
-			ORDER BY c.Comment_ID ASC`, p.PostID)
+			ORDER BY c.Created_At DESC`, p.PostID)
 		if cerr != nil {
 			log.Println("Error fetching comments:", cerr)
 			posts = append(posts, p)

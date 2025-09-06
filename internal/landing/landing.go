@@ -11,6 +11,12 @@ import (
 var tmpl = template.Must(template.ParseFiles("static/templates/landing.html"))
 
 func Landing(w http.ResponseWriter, r *http.Request) {
+	
+	if r.URL.Path != "/" {
+		errorpage.RenderError(w, "page Not Found", http.StatusNotFound)
+		return
+	}
+
 	// GET only
 	if r.Method != http.MethodGet {
 		errorpage.RenderError(w, "Method Not Allowed", http.StatusMethodNotAllowed)

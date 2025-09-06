@@ -2604,7 +2604,7 @@ img, video, iframe { max-width: 100%; height: auto; display: block; }
 /* Base flexible layouts for common bars */
 header { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
 .action-bar .action-buttons,
-.filter-bar { display: flex; gap: 8px; align-items: stretch; }
+.filter-bar { display: flex; gap: 26px; align-items: stretch; }
 
 /* Inputs fill width by default (still fine on desktop) */
 input[type="text"],

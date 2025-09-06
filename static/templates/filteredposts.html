@@ -176,23 +176,25 @@
                         </div>
                         {{else}}
                         <!-- Enhanced Comment Form -->
-                        <form method="POST" action="/comment" class="comment-form">
+                        <form method="POST" action="/comment" class="comment-form comment-form--modern" id="commentForm-{{.PostID}}">
                             <input type="hidden" name="post_id" value="{{.PostID}}" />
-                            <div class="comment-input-group">
-                                <div class="comment-input-wrapper">
-                                    <textarea 
-                                        name="comment_text" 
-                                        class="comment-textarea"
-                                        placeholder="Share your professional insights..."
-                                        required
-                                    ></textarea>
-                                </div>
-                                <button type="submit" class="comment-btn">
-                                    <span class="comment-btn-icon">💬</span>
-                                    <span class="comment-btn-text">Reply</span>
-                                </button>
+                            <div class="cbox">
+                              <textarea
+                                name="comment_text"
+                                class="cbox__input"
+                                placeholder="Share your professional insights…"
+                                rows="3"
+                                maxlength="500"
+                                required
+                                aria-label="Write a comment"
+                                aria-describedby="comment-hint-{{.PostID}}"
+                              ></textarea>
+                              <button type="submit" class="cbox__send">Reply</button>
                             </div>
-                        </form>
+                            <div class="cbox__meta" id="comment-hint-{{.PostID}}">
+                              <span>Max 500 characters</span>
+                            </div>
+                          </form>                          
                         {{end}}
 
                         <!-- Enhanced Comment List -->

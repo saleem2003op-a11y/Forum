@@ -1,4 +1,3 @@
-// Fixed register.go
 package register
 
 import (
@@ -46,10 +45,10 @@ func Register(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	
-
-	
+      lowuser:= strings.ToLower(username)
+	  lowemail := strings.ToLower(email)
 	var usernameExists int
-	err := db.DB.QueryRow("SELECT 1 FROM users WHERE User_Name = LOWER(?) LIMIT 1", strings.ToLower(username)).Scan(&usernameExists)
+	err := db.DB.QueryRow("SELECT COUNT(*) FROM users WHERE User_Name = ?", lowuser).Scan(&usernameExists)
 	if err != nil {
 		log.Println("username check error:", err)
 		return
@@ -60,7 +59,7 @@ func Register(w http.ResponseWriter, r *http.Request) {
 	}
 
 	var emailExists int
-	err = db.DB.QueryRow("SELECT 1 FROM users WHERE Email = LOWER(?) LIMIT 1", strings.ToLower(email)).Scan(&emailExists)
+	err = db.DB.QueryRow("SELECT COUNT(*) FROM users WHERE Email = ?", lowemail).Scan(&emailExists)
 	if err != nil {
 		log.Println("email check error:", err)
 		return
@@ -127,7 +126,7 @@ func Register(w http.ResponseWriter, r *http.Request) {
 		otp := auth.Generate6()
 		log.Printf("Generated OTP for %s: %s", email, otp)
 
-		if err := auth.SendOTP(email, otp); err != nil {
+		if err := auth.SendOTP(lowemail, otp); err != nil {
 			tmpl.Execute(w, RegisterPageData{Error: "Could not send verification email"})
 			return
 		}
@@ -136,8 +135,8 @@ func Register(w http.ResponseWriter, r *http.Request) {
 		pending.Put(&pending.User{
 			FirstName: firstName,
 			LastName:  lastName,
-			Username:  username,
-			Email:     email,
+			Username:  lowuser,
+			Email:     lowemail,
 			Password:  password,
 			OTP:       otp,
 		})
@@ -145,7 +144,7 @@ func Register(w http.ResponseWriter, r *http.Request) {
 		log.Printf("✅ OTP sent successfully to %s", email)
 
 		// 5. Redirect to verify page
-		http.Redirect(w, r, "/verify?email="+url.QueryEscape(email), http.StatusSeeOther)
+		http.Redirect(w, r, "/verify?email="+url.QueryEscape(lowemail), http.StatusSeeOther)
 		return
 	}
 }

@@ -77,17 +77,17 @@ func Login(w http.ResponseWriter, r *http.Request) {
 			})
 			return
 		}
-
-		if err := db.CheckUser(email, password); err != nil {
+   loweremail:= strings.ToLower(email)
+		if err := db.CheckUser(loweremail, password); err != nil {
 			tmpl.Execute(w, LoginPageData{
 				Error: "Invalid email or password",
 				Email: email,
 			})
 			return
 		}
-
-		db.DeletePastSessions(email)
-		sessionCookie, err := db.AddSession(email)
+       
+		db.DeletePastSessions(loweremail)
+		sessionCookie, err := db.AddSession(loweremail)
 		if err != nil {
 			log.Println("session creation failed:", err)
 			tmpl.Execute(w, LoginPageData{

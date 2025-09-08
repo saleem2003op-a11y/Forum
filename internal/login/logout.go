@@ -13,7 +13,12 @@ func Logout(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	db.Logout(userID)
+	// Call db logout
+	if err := db.Logout(userID, w); err != nil {
+		http.Error(w, "Internal Server Error", http.StatusInternalServerError)
+		return
+	}
+
 	log.Printf("Successfully logged out: %v\n", userID)
-	http.Redirect(w, r, "/login", 303)
+	http.Redirect(w, r, "/login", http.StatusSeeOther)
 }

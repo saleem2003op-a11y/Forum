@@ -2779,3 +2779,172 @@ details.dropdown { width: 100%; }
   /* Keep your section spacing */
   .comment-form{ margin-bottom:18px; }
   
+
+  /* ===== Error Page — Polished Cyber Style (override block) ===== */
+
+.error-content{
+    max-width: 860px;
+    margin: clamp(24px, 6vh, 64px) auto 96px;
+    padding: 0 20px 24px;
+  }
+  
+  .error-header-section{
+    text-align: center;
+    margin-bottom: 24px;
+  }
+  
+  .error-badge{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, rgba(255,71,87,.10), rgba(255,71,87,.06));
+    border: 1px solid rgba(255,71,87,.35);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+    backdrop-filter: blur(10px);
+  }
+  
+  .error-title{
+    font-size: clamp(32px, 6vw, 56px);
+    line-height: 1.05;
+    margin: 14px 0 8px;
+    background: linear-gradient(135deg, #ff6b7a 0%, #ff4757 40%, #ffffff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -0.02em;
+    text-shadow: 0 10px 40px rgba(255,71,87,.15);
+  }
+  
+  .error-subtitle{
+    font-size: clamp(14px, 2.6vw, 18px);
+    color: var(--text-secondary);
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  
+  /* Card */
+  .post-card.error-card{
+    padding: clamp(18px, 3vw, 26px);
+    border: 1px solid rgba(255,255,255,.06);
+    background:
+      radial-gradient(1200px 400px at 0% -10%, rgba(255,71,87,.10), transparent 60%),
+      var(--glass-bg);
+    border-left: 4px solid var(--error-color);
+    box-shadow:
+      0 10px 30px rgba(0,0,0,.35),
+      inset 0 0 0 1px rgba(255,255,255,.03);
+  }
+  
+  .error-details{
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 18px clamp(14px, 3vw, 22px);
+    align-items: start;
+    margin-bottom: 18px;
+  }
+  
+  .error-icon-large{
+    width: 64px; height: 64px;
+    border-radius: 16px;
+    display: grid; place-items: center;
+    font-size: 28px;
+    background: rgba(255,71,87,.12);
+    border: 1px solid rgba(255,71,87,.25);
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  
+  .error-message-title{
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--text-primary);
+    opacity: .95;
+  }
+  
+  /* Code line ({{.Code}} — {{.CodeText}}) */
+  .error-message-section .error-title{
+    font-size: clamp(18px, 3.8vw, 24px);
+    margin: 0 0 8px;
+    background: linear-gradient(135deg, #ffffff 0%, #ff6b7a 60%);
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  
+  /* Error blob */
+  .error-message{
+    background: rgba(255,71,87,.07);
+    border: 1px solid rgba(255,71,87,.35);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: inset 0 0 0 1px rgba(255,255,255,.03);
+  }
+  
+  .error-text{
+    color: #ffd6d6;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    font-size: 13.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  
+  /* Actions */
+  .error-actions{
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 0 0;
+    border-top: 1px solid rgba(255,255,255,.06);
+  }
+  
+  .back-link.primary{
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 22px;
+    border-radius: 999px;
+    font-weight: 800;
+    letter-spacing: .2px;
+    background: var(--primary-gradient);
+    color: #000;
+    box-shadow: 0 10px 30px rgba(0,255,136,.25);
+  }
+  
+  .back-link.primary .btn-icon{ font-size: 16px; }
+  .back-link.primary:hover{ transform: translateY(-2px); }
+  
+  /* Footer line */
+  .footer-text{
+    margin-top: 16px;
+    text-align: center;
+  }
+  .footer-text p{
+    color: var(--text-secondary);
+    font-size: 13px;
+    opacity: .9;
+  }
+  
+  /* Security badge float */
+  .security-badge{
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 28px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    background: rgba(255,255,255,.04);
+    border: 1px solid rgba(255,255,255,.08);
+    box-shadow: 0 6px 20px rgba(0,0,0,.35);
+  }
+  
+  /* Small screens */
+  @media (max-width: 700px){
+    .error-details{ grid-template-columns: 1fr; }
+    .error-icon-large{ width: 56px; height: 56px; font-size: 24px; }
+    .error-actions{ flex-direction: column; }
+    .back-link.primary{ justify-content: center; }
+  }
+  
+  /* Motion + Accessibility */
+  @media (prefers-reduced-motion: reduce){
+    .back-link.primary{ transition: none; }
+  }
+  

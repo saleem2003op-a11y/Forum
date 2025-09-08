@@ -79,11 +79,20 @@ func GetUserID(r *http.Request) (int, error) {
 	}
 }
 
-func Logout(userID int) error {
+func Logout(userID int, w http.ResponseWriter) error {
 	_, err := DB.Exec("UPDATE sessions SET Valid = false WHERE User_ID = ?",
 		userID)
 	if err != nil {
 		log.Println("session delete error:", err)
 	}
+	http.SetCookie(w, &http.Cookie{
+		Name:     "Session_Token",
+		Value:    "",
+		Path:     "/",
+		MaxAge:   -1, // tells browser to delete it
+		HttpOnly: true,
+		Secure:   true, // if using HTTPS
+		SameSite: http.SameSiteStrictMode,
+	})
 	return err
 }

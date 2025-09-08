@@ -38,8 +38,10 @@
                     <div class="error-message-section">
                         <h3 class="error-message-title">Error Details</h3>
                           <h2 class="error-title">{{.Code}} — {{.CodeText}}</h2>
-                        <div class="error-message">
-                            <div class="error-text">{{.Error}}</div>
+                          <div class="error-message" role="alert" aria-live="polite">
+                            <div class="error-text" id="error-text">{{.Error}}</div>
+                          </div>
+                          
                         </div>
                     </div>
                 </div>

@@ -154,22 +154,17 @@
                     <div class="post-actions">
                         <div class="engagement-section">
                             {{if $.IsGuest}}
-                            <div class="engagement-display">
-                                <div class="engagement-item">
-                                    <span class="engagement-icon">👍</span>
-                                    <span class="engagement-count">{{.LikeCount}}</span>
-                                    <span class="engagement-label">likes</span>
-                                </div>
-                                <div class="engagement-item">
-                                    <span class="engagement-icon">👎</span>
-                                    <span class="engagement-count">{{.DislikeCount}}</span>
-                                    <span class="engagement-label">dislikes</span>
-                                </div>
-                            </div>
-                            <div class="guest-action-notice">
-                                <span class="notice-text">Login to interact with posts</span>
-                            </div>
-                            {{else}}
+<div class="engage guest" role="group" aria-label="Reactions (login required)">
+  <div class="metric" aria-hidden="true">
+    <span class="metric__icon" aria-hidden="true">👍</span>
+    <span class="metric__count">{{.LikeCount}}</span>
+  </div>
+  <div class="metric" aria-hidden="true">
+    <span class="metric__icon" aria-hidden="true">👎</span>
+    <span class="metric__count">{{.DislikeCount}}</span>
+  </div>
+</div>
+{{else}}
                             <div class="engagement-actions">
                                 <form method="POST" action="/like" class="action-form">
                                     <input type="hidden" name="post_id" value="{{.PostID}}" />
@@ -239,17 +234,17 @@
                                 <div class="comment-text">{{.Text}}</div>
                                 <div class="comment-actions">
                                     {{if $.IsGuest}}
-                                    <div class="comment-engagement-display">
-                                        <span class="comment-engagement-item">
-                                            <span class="engagement-icon">👍</span>
-                                            <span class="engagement-count">{{.LikeCount}}</span>
-                                        </span>
-                                        <span class="comment-engagement-item">
-                                            <span class="engagement-icon">👎</span>
-                                            <span class="engagement-count">{{.DislikeCount}}</span>
-                                        </span>
+                                    <div class="engage engage--comment guest" role="group" aria-label="Comment reactions (login required)">
+                                      <div class="metric" aria-hidden="true">
+                                        <span class="metric__icon" aria-hidden="true">👍</span>
+                                        <span class="metric__count">{{.LikeCount}}</span>
+                                      </div>
+                                      <div class="metric" aria-hidden="true">
+                                        <span class="metric__icon" aria-hidden="true">👎</span>
+                                        <span class="metric__count">{{.DislikeCount}}</span>
+                                      </div>
                                     </div>
-                                    {{else}}
+                                    {{else}}                                    
                                     <div class="comment-engagement-actions">
                                         <form method="POST" action="/comment/like" class="comment-action-form">
                                             <input type="hidden" name="comment_id" value="{{.CommentID}}" />
@@ -272,7 +267,6 @@
                             {{end}}
                             {{else}}
                             <div class="no-comments">
-                                <div class="no-comments-icon">💭</div>
                                 <p class="no-comments-text">No comments yet. Start the conversation!</p>
                             </div>
                             {{end}}

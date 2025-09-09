@@ -7,6 +7,6 @@ RUN go mod download
 
 # now copy the rest
 COPY . .
-EXPOSE 1001
+EXPOSE 1030
 CMD ["go","run","./cmd/forum"]
     

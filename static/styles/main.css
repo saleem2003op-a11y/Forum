@@ -318,11 +318,6 @@
     box-shadow: 0 8px 25px rgba(0, 212, 255, 0.2);
 }.btn-my-posts:hover::before{
     left: 100%;
-}.filter-sort{
-    margin-top: 5px;
-    padding-top: 5px;
-    margin-bottom: 15px;
-
 }.filter-form{
     display: flex;
     gap: 12px;
@@ -359,7 +354,7 @@
     border-color: rgba(255, 255, 255, 0.15);
 }.filter-select:focus{
     outline: none;
-    border-color: var(--input-focus);
+    border-color: var(bg);
     background: rgba(255, 255, 255, 0.08);
     box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.1);
 }.btn-apply{
@@ -512,7 +507,7 @@
     top: 100%;
     left: 0;
     right: 0;
-    background: var(--glass-bg);
+    background: var(--bg-gradient);
     backdrop-filter: blur(20px);
     border: 1px solid var(--glass-border);
     border-radius: 12px;

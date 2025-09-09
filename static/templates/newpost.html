@@ -1,194 +1,246 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Create New Post // CyberForum</title>
     <link rel="stylesheet" href="/static/styles/main.css" />
-</head>
-<body>
+  </head>
+  <body>
     <div class="container">
-        <!-- Header -->
-        <header>
-            <a href="/" class="logo">CyberForum</a>
-            <div class="auth-buttons">
-                <a href="/myposts" class="login-btn">My Posts</a>
-                <a href="/logout" class="logout-btn">Logout</a>
-            </div>
-        </header>
+      <!-- Header -->
+      <header>
+        <a href="/" class="logo">CyberForum</a>
+        <div class="auth-buttons">
+          <a href="/myposts" class="login-btn">My Posts</a>
+          <a href="/logout" class="logout-btn">Logout</a>
+        </div>
+      </header>
 
-        <!-- New Post Content -->
-        <div class="newpost-page">
-            <!-- Post Header -->
-            <div class="newpost-header-section">
-                {{if .Error}}
-                <div class="error-message">
-                    <div class="error-icon">⚠️</div>
-                    <span>{{.Error}}</span>
-                </div>
-                {{end}}
-                
-                <h1 class="newpost-page-title">Create New Post</h1>
-                <div class="newpost-badge">
-                    <span class="badge-icon">✍️</span>
-                    <span class="badge-text">Share Your Cybersecurity Insights</span>
-                </div>
-            </div>
+      <!-- New Post Content -->
+      <div class="newpost-page">
+        <!-- Post Header -->
+        <div class="newpost-header-section">
+          {{if .Error}}
+          <div class="error-message">
+            <div class="error-icon">⚠️</div>
+            <span>{{.Error}}</span>
+          </div>
+          {{end}}
 
-            <!-- Action Bar -->
-            <div class="action-bar">
-                <div class="action-buttons">
-                    <a href="/home" class="btn-back">← Back to Home</a>
-                </div>
-            </div>
-
-            <!-- Post Form Card -->
-            <div class="post-card newpost-form-card">
-                <div class="form-card-header">
-                    <h2 class="form-title">Share Your Thoughts</h2>
-                    <p class="form-subtitle">Contribute to the cybersecurity community with your insights and knowledge</p>
-                </div>
-
-                <form method="POST" action="/post" class="newpost-form">
-                    <div class="form-group">
-                        <label for="content" class="form-label">
-                            <span class="label-icon">📝</span>
-                            <span class="label-text">Post Content</span>
-                        </label>
-                        <textarea 
-                            id="content" 
-                            name="content" 
-                            class="form-textarea"
-                            placeholder="What's on your mind? Share your cybersecurity insights, news, or start a discussion..."
-                            required
-                        ></textarea>
-                        <div class="textarea-footer">
-                            <span class="char-hint">Express yourself freely - your expertise matters</span>
-                        </div>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="categories" class="form-label">
-                            <span class="label-icon">🏷️</span>
-                            <span class="label-text">Categories</span>
-                            <span class="label-optional">(optional)</span>
-                        </label>
-                        
-                        <details class="dropdown">
-                            <summary class="dropdown-label">Select categories</summary>
-                            <div class="dropdown-content">
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="general" checked> 
-                                    <span class="checkbox-text">All Categories</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="network-security"> 
-                                    <span class="checkbox-text">Network Security</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="application-security"> 
-                                    <span class="checkbox-text">Application Security</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="penetration-testing"> 
-                                    <span class="checkbox-text">Penetration Testing</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="malware-analysis"> 
-                                    <span class="checkbox-text">Malware Analysis</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="cryptography"> 
-                                    <span class="checkbox-text">Cryptography</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="incident-response"> 
-                                    <span class="checkbox-text">Incident Response</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="forensics"> 
-                                    <span class="checkbox-text">Digital Forensics</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="threat-intel"> 
-                                    <span class="checkbox-text">Threat Intelligence</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="compliance"> 
-                                    <span class="checkbox-text">Compliance & Standards</span>
-                                </label>
-                                <label class="checkbox-label">
-                                    <input type="checkbox" name="categories" value="career"> 
-                                    <span class="checkbox-text">Careers & Certifications</span>
-                                </label>
-                            </div>
-                        </details>
-                        
-                        <div class="input-hint">
-                            <span class="hint-text">Select relevant categories to help others find your post</span>
-                        </div>
-                    </div>
-
-                    <div class="form-actions">
-                        <button type="submit" class="submit-btn">
-                            <span class="btn-icon">🚀</span>
-                            <span class="btn-text">Publish Post</span>
-                        </button>
-                        
-                        <div class="form-notes">
-                            <div class="note-item">
-                                <span class="note-icon">👥</span>
-                                <span class="note-text">Visible to all forum members</span>
-                            </div>
-                            <div class="note-item">
-                                <span class="note-icon">🔒</span>
-                                <span class="note-text">Encrypted and secure</span>
-                            </div>
-                        </div>
-                    </div>
-                </form>
-            </div>
-
-            <!-- Guidelines Panel -->
-            <div class="guidelines-panel">
-                <div class="guidelines-header">
-                    <span class="guidelines-icon">📋</span>
-                    <span class="guidelines-title">Posting Guidelines</span>
-                </div>
-                
-                <div class="guidelines-list">
-                    <div class="guideline-item">
-                        <span class="guideline-check">✓</span>
-                        <span class="guideline-text">Share valuable cybersecurity insights</span>
-                    </div>
-                    <div class="guideline-item">
-                        <span class="guideline-check">✓</span>
-                        <span class="guideline-text">Respect community members</span>
-                    </div>
-                    <div class="guideline-item">
-                        <span class="guideline-check">✓</span>
-                        <span class="guideline-text">Use relevant categories</span>
-                    </div>
-                    <div class="guideline-item">
-                        <span class="guideline-check">✓</span>
-                        <span class="guideline-text">Keep discussions professional</span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Footer -->
-            <footer class="footer-text">
-                <p>Your post will be visible to all forum members.</p>
-                <div class="footer-meta">
-                    <span class="footer-note">All posts are encrypted and monitored for security compliance</span>
-                </div>
-            </footer>
+          <h1 class="newpost-page-title">Create New Post</h1>
+          <div class="newpost-badge">
+            <span class="badge-icon">✍️</span>
+            <span class="badge-text">Share Your Cybersecurity Insights</span>
+          </div>
         </div>
 
-        <!-- Security Badge -->
-        <div class="security-badge">
-          Share Knowledge. Build Community.
+        <!-- Action Bar -->
+        <div class="action-bar">
+          <div class="action-buttons">
+            <a href="/home" class="btn-back">← Back to Home</a>
+          </div>
         </div>
+
+        <!-- Post Form Card -->
+        <div class="post-card newpost-form-card">
+          <div class="form-card-header">
+            <h2 class="form-title">Share Your Thoughts</h2>
+            <p class="form-subtitle">
+              Contribute to the cybersecurity community with your insights and
+              knowledge
+            </p>
+          </div>
+
+          <form method="POST" action="/post" class="newpost-form">
+            <div class="form-group">
+              <label for="content" class="form-label">
+                <span class="label-icon">📝</span>
+                <span class="label-text">Post Content</span>
+              </label>
+              <textarea
+                id="content"
+                name="content"
+                class="form-textarea"
+                placeholder="What's on your mind? Share your cybersecurity insights, news, or start a discussion..."
+                required
+              ></textarea>
+              <div class="textarea-footer">
+                <span class="char-hint"
+                  >Express yourself freely - your expertise matters</span
+                >
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="categories" class="form-label">
+                <span class="label-icon">🏷️</span>
+                <span class="label-text">Categories</span>
+                <span class="label-optional">(optional)</span>
+              </label>
+
+              <details class="dropdown">
+                <summary class="dropdown-label">Select categories</summary>
+                <div class="dropdown-content">
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="general"
+                      checked
+                    />
+                    <span class="checkbox-text">All Categories</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="network-security"
+                    />
+                    <span class="checkbox-text">Network Security</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="application-security"
+                    />
+                    <span class="checkbox-text">Application Security</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="penetration-testing"
+                    />
+                    <span class="checkbox-text">Penetration Testing</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="malware-analysis"
+                    />
+                    <span class="checkbox-text">Malware Analysis</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="cryptography"
+                    />
+                    <span class="checkbox-text">Cryptography</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="incident-response"
+                    />
+                    <span class="checkbox-text">Incident Response</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="forensics"
+                    />
+                    <span class="checkbox-text">Digital Forensics</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="threat-intel"
+                    />
+                    <span class="checkbox-text">Threat Intelligence</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input
+                      type="checkbox"
+                      name="categories"
+                      value="compliance"
+                    />
+                    <span class="checkbox-text">Compliance & Standards</span>
+                  </label>
+                  <label class="checkbox-label">
+                    <input type="checkbox" name="categories" value="career" />
+                    <span class="checkbox-text">Careers & Certifications</span>
+                  </label>
+                </div>
+              </details>
+
+              <div class="input-hint">
+                <span class="hint-text"
+                  >Select relevant categories to help others find your
+                  post</span
+                >
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="submit-btn">
+                <span class="btn-icon">🚀</span>
+                <span class="btn-text">Publish Post</span>
+              </button>
+
+              <div class="form-notes">
+                <div class="note-item">
+                  <span class="note-icon">👥</span>
+                  <span class="note-text">Visible to all forum members</span>
+                </div>
+                <div class="note-item">
+                  <span class="note-icon">🔒</span>
+                  <span class="note-text">Encrypted and secure</span>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <!-- Guidelines Panel -->
+        <div class="guidelines-panel">
+          <div class="guidelines-header">
+            <span class="guidelines-icon">📋</span>
+            <span class="guidelines-title">Posting Guidelines</span>
+          </div>
+
+          <div class="guidelines-list">
+            <div class="guideline-item">
+              <span class="guideline-check">✓</span>
+              <span class="guideline-text"
+                >Share valuable cybersecurity insights</span
+              >
+            </div>
+            <div class="guideline-item">
+              <span class="guideline-check">✓</span>
+              <span class="guideline-text">Respect community members</span>
+            </div>
+            <div class="guideline-item">
+              <span class="guideline-check">✓</span>
+              <span class="guideline-text">Use relevant categories</span>
+            </div>
+            <div class="guideline-item">
+              <span class="guideline-check">✓</span>
+              <span class="guideline-text">Keep discussions professional</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer-text">
+          <p>Your post will be visible to all forum members.</p>
+          <div class="footer-meta">
+            <span class="footer-note"
+              >All posts are encrypted and monitored for security
+              compliance</span
+            >
+          </div>
+        </footer>
+      </div>
+
+      <!-- Security Badge -->
+      <div class="security-badge">Share Knowledge. Build Community.</div>
     </div>
-</body>
+  </body>
 </html>

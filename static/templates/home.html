@@ -102,18 +102,39 @@
                         </details>
                         </div>
 
-                        <!-- Sort Dropdown -->
-                        <div class="filter-item">
-                            <label for="sortby" class="filter-label">Sort By</label>
-                            <select id="sortby" name="sortby" class="filter-select">
-                                <option value="newest">Newest</option>
-                                <option value="oldest">Oldest</option>
-                                <option value="most_liked">Most Liked</option>
-                                <option value="least_liked">Least Liked</option>
-                                <option value="most_disliked">Most Disliked</option>
-                                <option value="least_disliked">Least Disliked</option>
-                            </select>
-                        </div>
+                   <div class="filter-item">
+  <label class="filter-label">Sort By</label>
+  <details class="dropdown">
+    <summary class="dropdown-label">Newest</summary>
+    <div class="dropdown-content">
+      <label class="checkbox-label">
+        <input type="radio" name="sortby" value="newest" checked>
+        <span class="checkbox-text">Newest</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="sortby" value="oldest">
+        <span class="checkbox-text">Oldest</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="sortby" value="most_liked">
+        <span class="checkbox-text">Most Liked</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="sortby" value="least_liked">
+        <span class="checkbox-text">Least Liked</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="sortby" value="most_disliked">
+        <span class="checkbox-text">Most Disliked</span>
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="sortby" value="least_disliked">
+        <span class="checkbox-text">Least Disliked</span>
+      </label>
+    </div>
+  </details>
+</div>
+
 
                         <!-- Apply Filters Button -->
                         <div class="filter-item">
@@ -154,14 +175,15 @@
                     <div class="post-actions">
                         <div class="engagement-section">
                             {{if $.IsGuest}}
-<div class="engage guest" role="group" aria-label="Reactions (login required)">
-  <div class="metric" aria-hidden="true">
-    <span class="metric__icon" aria-hidden="true">👍</span>
-    <span class="metric__count">{{.LikeCount}}</span>
+<div class="engagement-actions" role="group" aria-label="Reactions (login required)">
+  <div class="action-form" aria-hidden="true">
+    <div class="like-btn"><span class="action-icon" aria-hidden="true">👍</span>
+    <span class="action-count">{{.LikeCount}}</span></div>
+    
   </div>
-  <div class="metric" aria-hidden="true">
-    <span class="metric__icon" aria-hidden="true">👎</span>
-    <span class="metric__count">{{.DislikeCount}}</span>
+  <div class="action-form" aria-hidden="true">
+    <div class="dislike-btn"><span class="action-icon" aria-hidden="true">👎</span>
+    <span class="action-count">{{.DislikeCount}}</span></div>
   </div>
 </div>
 {{else}}

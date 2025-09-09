@@ -39,12 +39,9 @@ var AllowedSortBy = map[string]bool{
 func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 	userID, _ := db.GetUserID(r)
 	isGuest := (userID == -1)
-	sortBy := r.FormValue("sortby")
+	
 
-	for !AllowedSortBy[sortBy] {
-		errorpage.RenderError(w, "Invalid sort option", http.StatusBadRequest)
-		return
-	}
+	
 
 	if err := r.ParseForm(); err != nil {
 		log.Println("Error parsing form:", err)
@@ -53,6 +50,16 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	categories := r.Form["categories"]
+	sortBy := r.Form["sortby"]
+
+	for !AllowedSortBy[sortBy[0]] {
+		errorpage.RenderError(w, "Invalid sort option", http.StatusBadRequest)
+		return
+	}
+	if len(sortBy) > 1 {
+		errorpage.RenderError(w, "Invalid sort option", http.StatusBadRequest)
+		return
+	}
 
 	var postIDs []int
 	var CatArgs []interface{}
@@ -124,7 +131,7 @@ func FilteredPosts(w http.ResponseWriter, r *http.Request) {
 
 	Sql += ` GROUP BY p.Post_ID`
 
-	switch sortBy {
+	switch sortBy[0] {
 	case "oldest":
 		Sql += ` ORDER BY p.Created_At ASC`
 	case "most_liked":
